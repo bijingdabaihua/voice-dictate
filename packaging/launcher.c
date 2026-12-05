@@ -1,14 +1,14 @@
-// Dictate 的 macOS 启动壳。
+// Dictate of macOS Start the shell.
 //
-// 自包含 App 的布局：
-//   Dictate.app/Contents/MacOS/Dictate          <- 本程序
-//   Dictate.app/Contents/MacOS/DictatePython    <- 可移植 Python 解释器
-//   Dictate.app/Contents/Resources/python/      <- Python 标准库
+// Self-contained The layout of App :
+//   Dictate.app/Contents/MacOS/Dictate          <- This program
+//   Dictate.app/Contents/MacOS/DictatePython    <- Portable Python Interpreter
+//   Dictate.app/Contents/Resources/python/      <- Python Standard library
 //   Dictate.app/Contents/Resources/site-packages/
 //   Dictate.app/Contents/Resources/app/dictate.py
 //
-// 同时保留开发目录的兜底：如果 Resources/python 不存在，就在 App 的上一级
-// 找 .venv/bin/python 和 dictate.py。这样从仓库直接 build 出来的 App 也能跑。
+// At the same time, keep the bottom line of the development directory: if Resources/python does not exist, just exists App ’s previous level
+// Find .venv/bin/python and dictate.py. Directly from the warehouse build came out App can also run.
 #include <errno.h>
 #include <limits.h>
 #include <mach-o/dyld.h>
@@ -35,7 +35,7 @@ static int find_bundle_root(char *out, size_t out_size) {
         return -1;
     }
 
-    // 去掉 Dictate / MacOS / Contents 三层，留下 .../Dictate.app
+    // Remove Dictate / MacOS / Contents Three layers, leave .../Dictate.app
     for (int i = 0; i < 3; i++) {
         char *slash = strrchr(resolved, '/');
         if (slash == NULL || slash == resolved) {
@@ -52,17 +52,17 @@ static int find_bundle_root(char *out, size_t out_size) {
 
 static void show_error(void) {
     const char *message =
-        "Dictate 安装不完整：找不到内置的 Python 或 dictate.py。\n"
-        "请重新下载完整的 Dictate.app，或按 README 从源码构建。";
+        "Dictate Incomplete installation: built-in not found Python or dictate.py。\n"
+        "Please re-download the complete Dictate.app, or press README Build from source.";
     fprintf(stderr, "%s\n", message);
 
-    // 从 Finder 启动时没有终端，用系统弹窗告诉用户。
+    // From Finder There is no terminal when starting, and a system pop-up window is used to inform the user.
     pid_t pid = fork();
     if (pid == 0) {
         execlp(
             "osascript", "osascript", "-e",
-            "display dialog \"Dictate 安装不完整，请重新下载完整的 App。\" "
-            "buttons {\"好\"} default button 1 with icon caution",
+            "display dialog \"Dictate The installation is incomplete, please re-download the complete App。\" "
+            "buttons {\"OK\"} default button 1 with icon caution",
             (char *)NULL
         );
         _exit(127);
@@ -97,8 +97,8 @@ int main(void) {
     char site_packages[PATH_MAX];
     int self_contained = 0;
 
-    // Python 解释器放在 Contents/MacOS 下，NSBundle 才能把进程识别成
-    // Dictate.app（权限弹窗显示 Dictate，而不是 python3）。
+    // Python The interpreter is placed in Contents/MacOS Next,NSBundle can identify the process as
+    // Dictate.app(Permission pop-up window displays Dictate, instead of python3）。
     if (join_path(python, sizeof(python), bundle, "/Contents/MacOS/DictatePython") == 0 &&
         join_path(app, sizeof(app), resources, "/app/dictate.py") == 0 &&
         join_path(site_packages, sizeof(site_packages), resources, "/site-packages") == 0 &&
@@ -133,7 +133,7 @@ int main(void) {
             chdir(home);
         }
     } else {
-        // 开发兜底：Dictate.app 在项目根目录下，上一级就是项目根。
+        // Development details:Dictate.app In the project root directory, the upper level is the project root.
         char root_raw[PATH_MAX];
         char root[PATH_MAX];
         if (join_path(root_raw, sizeof(root_raw), bundle, "/..") != 0 ||

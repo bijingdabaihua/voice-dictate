@@ -1,38 +1,38 @@
 1
 00:00:00,500 --> 00:00:02,800
-打字一分钟四十字
+Typing forty words per minute
 
 2
 00:00:02,800 --> 00:00:05,000
-说话一分钟两百四
+Talking one minute two hundred and four
 
 3
 00:00:05,000 --> 00:00:08,500
-尤其是给 Claude Code 写需求
+Especially writing requirements for Claude Code
 
 4
 00:00:08,500 --> 00:00:12,000
-中文、英文、技术名词混在一起
+Chinese, English, and technical terms are mixed together
 
 5
 00:00:12,000 --> 00:00:15,000
-输入法切来切去，思路先断了
+The input method is switched here and there, and the train of thought is broken first.
 
 6
 00:00:15,000 --> 00:00:18,500
-所以我做了 Dictate
+So I did Dictate
 
 7
 00:00:18,500 --> 00:00:22,000
-按住左 Option，直接说
+Hold down the left Option and just say
 
 8
 00:00:22,000 --> 00:00:25,000
-松开就自动粘贴到光标处
+Release and it will automatically paste to the cursor.
 
 9
 00:00:25,000 --> 00:00:29,000
-中英混说，不用切输入法
+Speak Chinese and English together, no need to switch input methods
 
 10
 00:00:29,000 --> 00:00:33,000
@@ -40,68 +40,68 @@ Claude Code、SSE、EventSource
 
 11
 00:00:33,000 --> 00:00:35,500
-这些词基本都能原样出来
+These words can basically come out as they are
 
 12
 00:00:35,500 --> 00:00:39,000
-它跑在本地，用 Qwen3-ASR 和 MLX
+It runs locally using Qwen3-ASR and MLX
 
 13
 00:00:39,000 --> 00:00:42,000
-录音不上传，断网也能用
+The recording is not uploaded and can be used even if the network is disconnected.
 
 14
 00:00:42,000 --> 00:00:45,000
-识别一般半秒到三秒
+Recognition usually takes half a second to three seconds
 
 15
 00:00:45,000 --> 00:00:49,000
-菜单栏能改热键、自动回车
+The menu bar can change hot keys and automatic carriage return
 
 16
 00:00:49,000 --> 00:00:52,000
-粘贴后恢复剪贴板
+Restore clipboard after pasting
 
 17
 00:00:52,000 --> 00:00:55,000
-说话时自动静音背景音乐
+Automatically mute background music when speaking
 
 18
 00:00:55,000 --> 00:00:58,000
-常用技术名词可以加进热词表
+Commonly used technical terms can be added to the hot word list
 
 19
 00:00:58,000 --> 00:01:00,000
-识别更准
+Recognition is more accurate
 
 20
 00:01:00,000 --> 00:01:04,000
-安装包是自包含的
+The installation package is self-contained
 
 21
 00:01:04,000 --> 00:01:08,000
-首次启动会引导你授权三项权限
+The first startup will guide you to authorize three permissions
 
 22
 00:01:08,000 --> 00:01:12,000
-并下载模型
+and download the model
 
 23
 00:01:12,000 --> 00:01:16,000
-Apple Silicon Mac，macOS 14 以上
+Apple Silicon Mac, macOS 14 or above
 
 24
 00:01:16,000 --> 00:01:20,000
-代码开源，GitHub 和 Gitee 都能找到
+The code is open source and can be found on GitHub and Gitee
 
 25
 00:01:20,000 --> 00:01:24,000
-链接在简介
+Link in introduction
 
 26
 00:01:24,000 --> 00:01:27,000
-按住说话，松手上屏
+Press and hold to speak, release to screen
 
 27
 00:01:27,000 --> 00:01:30,000
-觉得有用的话，点个 star 或收藏
+If you find it useful, click a star or favorite it

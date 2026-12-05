@@ -1,5 +1,5 @@
-# 自包含 App 的顶层依赖（由 packaging/build-app.sh 装入 App 包）
-# 只列直接依赖，传递依赖交给 pip 解析，避免锁死到某个 Python 小版本。
+# Self-contained The layout of App ’s top-level dependency (given by packaging/build-app.sh Load App package)
+# Only direct dependencies are listed, transitive dependencies are given to pip parsing to avoid locking into a certain Python Minor version.
 mlx==0.32.4
 mlx-metal==0.32.4
 mlx-qwen3-asr==0.4.4

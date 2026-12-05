@@ -1,19 +1,19 @@
-打字一分钟四十字，说话一分钟两百四。中间差的时间，全浪费在输入法上了。
+Typing is forty words per minute, speaking is two hundred and forty words per minute. The rest of the time is wasted on the input method.
 
-尤其是给 Claude Code 写需求。中文、英文、技术名词混在一起，输入法切来切去，思路先断了。
+Especially writing requirements for Claude Code. Chinese, English, and technical terms are mixed together, the input method is switched back and forth, and the train of thought is interrupted first.
 
-所以我做了 Dictate。按住左 Option，直接说。松开就自动粘贴到光标处。
+So I made Dictate. Hold down the left Option and just say. Release it and it will be automatically pasted to the cursor.
 
-中英混说不用切输入法。Claude Code、SSE、EventSource 这些词，基本都能原样出来。
+There is no need to switch input methods when speaking Chinese and English. Words such as Claude Code, SSE, and EventSource can basically be expressed as they are.
 
-它跑在本地，用 Qwen3-ASR 和 MLX，录音不上传，断网也能用。识别一般半秒到三秒。
+It runs locally, using Qwen3-ASR and MLX. The recording is not uploaded and can be used even when the network is disconnected. Recognition usually takes half a second to three seconds.
 
-菜单栏里能改热键、开自动回车、粘贴后恢复剪贴板。说话的时候，它还会自动静音背景音乐，说完再恢复。
+In the menu bar, you can change hotkeys, enable automatic carriage return, and restore the clipboard after pasting. It will also automatically mute the background music when speaking and then resume it after speaking.
 
-常用技术名词可以加进热词表，识别更准。
+Commonly used technical terms can be added to the hot word list for more accurate identification.
 
-安装包是自包含的，首次启动会引导你授权麦克风、辅助功能、输入监控，并下载模型。Apple Silicon Mac，macOS 14 以上。
+The installation package is self-contained, and first launch will guide you through authorizing the microphone, accessibility, input monitoring, and downloading the model. Apple Silicon Mac, macOS 15 and above.
 
-代码开源，GitHub 和 Gitee 都能找到，链接在简介。
+The code is open source and can be found on GitHub and Gitee. The link is in the introduction.
 
-按住说话，松手上屏。觉得有用的话，点个 star 或收藏。
+Press and hold to speak, release the screen. If you find it useful, please give it a star or favorite it.

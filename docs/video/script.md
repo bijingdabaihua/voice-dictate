@@ -1,132 +1,132 @@
-# Dictate 90 秒产品片 · 口播与分镜
+# Dictate 90 seconds product film · oral broadcast and storyboard
 
-- 目标平台：B 站
-- 成片时长：90 秒
-- 画幅：1920×1080，60fps，16:9
-- 受众：用 Claude Code / Cursor / 终端的中国开发者
-- 语气：开发者自述，真实演示，不广告腔
+- Target platform: Station B
+- Finished film duration: 90 seconds
+- Format: 1920×1080, 60fps, 16:9
+- Audience: Chinese developers using Claude Code/Cursor/Terminal
+- Tone: Developer's self-report, real demonstration, no advertising tone
 
-## 一句话定位
+## Positioning in one sentence
 
-按住左 Option 说话，松开自动粘贴到光标处；识别完全在本地，中英混说不用切输入法。
+Press and hold the left Option key to speak, release it and it will automatically paste to the cursor; the recognition is completely local, and you don’t need to switch the input method when speaking Chinese and English.
 
-## 分镜表
+## Storyboard
 
-| 时间码 | 画面 | 旁白 | 屏幕文字 | 声音 |
+| Timecode | Screen | Narration | Screen text | Sound |
 |---|---|---|---|---|
-| 0:00–0:05 | 黑屏，两行大字先后出现；键盘特写 | 打字一分钟四十字，说话一分钟两百四。中间差的时间，全浪费在输入法上了。 | 打字 40 字/分钟 / 说话 240 字/分钟 | 键盘敲击 SFX；无音乐 |
-| 0:05–0:15 | Claude Code 终端，手动敲长需求，反复删改；中文输入法候选框 | 尤其是给 Claude Code 写需求。中文、英文、技术名词混在一起，输入法切来切去，思路先断了。 | 切输入法 = 打断思路 | 键盘/输入法点击声；低频环境音 |
-| 0:15–0:25 | 菜单栏图标；按住左 Option；底部悬浮字幕实时出现；松手后文字进入终端 | 所以我做了 Dictate。按住左 Option，直接说。松开就自动粘贴到光标处。 | 按住左 Option 说话 / 松手上屏 | Tink（开始录音）+ Pop（结束）；轻电子乐从 0:15 进入 |
-| 0:25–0:35 | 浏览器输入框，中英混说；文字原样出现；再切回终端 | 中英混说不用切输入法。Claude Code、SSE、EventSource 这些词，基本都能原样出来。 | 中英混说，不切输入法 | 音乐继续；Pop |
-| 0:35–0:45 | 关闭 Wi-Fi；继续听写；结果显示；菜单栏网络图标关闭 | 它跑在本地，用 Qwen3-ASR 和 MLX，录音不上传，断网也能用。识别一般半秒到三秒。 | 完全离线 / 录音不上传 | 音乐继续；Wi-Fi 关闭提示音 |
-| 0:45–0:55 | 菜单栏菜单展开；逐项展示热键、自动回车、恢复剪贴板、静音；背景音乐播放中被静音 | 菜单栏里能改热键、开自动回车、粘贴后恢复剪贴板。说话的时候，它还会自动静音背景音乐，说完再恢复。 | 自动回车 / 恢复剪贴板 / 静音其他声音 | 音乐被压低再恢复；界面点击声 |
-| 0:55–1:00 | 编辑器打开 hotwords.txt；展示 Claude Code、MCP；回到 HUD | 常用技术名词可以加进热词表，识别更准。 | 热词：Claude Code / MCP | 音乐继续 |
-| 1:00–1:12 | 安装快剪：下载 dmg、拖进 Applications、Gatekeeper 放行、首次向导三项权限、模型下载进度、重启 | 安装包是自包含的，首次启动会引导你授权麦克风、辅助功能、输入监控，并下载模型。Apple Silicon Mac，macOS 14 以上。 | 自包含安装 / 首次向导 / 1.8GB 模型 / 被拦截时「仍要打开」 | 音乐继续；进度条/点击声；whoosh 转场 |
-| 1:12–1:20 | GitHub 仓库页、README、star 按钮；Gitee 镜像页 | 代码开源，GitHub 和 Gitee 都能找到，链接在简介。 | GitHub / Gitee / 开源 | 音乐继续 |
-| 1:20–1:30 | 结束卡：Dictate、slogan、两个链接、二维码 | 按住说话，松手上屏。觉得有用的话，点个 star 或收藏。 | 按住说话，松手上屏 / GitHub & Gitee | 音乐渐弱；结束音效 |
+| 0:00–0:05 | Black screen, two lines of large characters appear one after another; keyboard close-up | Typing is forty characters per minute, speaking is two hundred and forty per minute. The rest of the time is wasted on the input method. | Typing 40 wpm / Speaking 240 wpm | Keyboarding SFX; no music |
+| 0:05–0:15 | Claude Code terminal, manually typing long requirements and repeatedly deleting them; Chinese input method candidate box | Especially writing requirements for Claude Code. Chinese, English, and technical terms are mixed together, the input method is switched back and forth, and the train of thought is interrupted first. | Switch input method = interrupt thoughts | Keyboard/input method click sound; low-frequency ambient sound |
+| 0:15–0:25 | Menu bar icon; hold down Option; floating subtitles at the bottom appear in real time; let go and the text enters the terminal | So I did Dictate. Hold down the left Option and just say. Release it and it will be automatically pasted to the cursor. | Press and hold left Option to speak / release the screen | Tink (start recording) + Pop (end); light electronic music enters from 0:15 |
+| 0:25–0:35 | Browser input box, mixed Chinese and English; text appears as it is; then switch back to the terminal | Mixed Chinese and English, no need to switch input method. Words such as Claude Code, SSE, and EventSource can basically be expressed as they are. | Mixed Chinese and English, no input method | Music continues; Pop |
+| 0:35–0:45 | Turn off Wi-Fi; continue dictation; result display; menu bar network icon is closed | It runs locally, using Qwen3-ASR and MLX, the recording is not uploaded, and it can be used even if the network is disconnected. Recognition usually takes half a second to three seconds. | Completely offline / recording will not be uploaded | Music continues; Wi-Fi turns off the beep |
+| 0:45–0:55 | The menu bar menu expands; hotkeys, automatic carriage return, clipboard restoration, and mute are displayed item by item; background music is muted during playback | The menu bar can change hotkeys, enable automatic carriage return, and restore the clipboard after pasting. It will also automatically mute the background music when speaking and then resume it after speaking. | Automatic carriage return / Restore clipboard / Mute other sounds | Music is suppressed and then resumed; interface click sound |
+| 0:55–1:00 | Open hotwords.txt in the editor; display Claude Code and MCP; return to HUD | Commonly used technical terms can be added to the hotword list for more accurate recognition. | Hot words: Claude Code / MCP | Music continues |
+| 1:00–1:12 | Quick installation: download dmg, drag into Applications, Gatekeeper release, three permissions for the first wizard, model download progress, restart | The installation package is self-contained, and the first startup will guide you to authorize the microphone, Accessibility, input monitoring, and download the model. Apple Silicon Mac, macOS 15 and above. | Self-contained installation / First time wizard / 1.8GB model / "Open anyway" when blocked | Music continues; progress bar/click sound; whoosh transition |
+| 1:12–1:20 | GitHub warehouse page, README, star button; Gitee mirror page | Open source code, both GitHub and Gitee can be found, the link is in the introduction. | GitHub / Gitee / Open Source | Music Continues |
+| 1:20–1:30 | End card: Dictate, slogan, two links, QR code | Press and hold to speak, release the screen. If you find it useful, please give it a star or favorite it. | Press and hold to speak, release the screen / GitHub & Gitee | Music fades; end sound effect |
 
-> **诚实性备注：** 1:00–1:12 的安装段对应 v0.1 的自包含安装包。如果发布时仍使用脚本安装，请把这一段画面和旁白替换成真实步骤，不要在视频里假装“一键安装”。首次向导和模型下载如果没有做完，也不要提前拍进视频。v0.1 使用 ad-hoc 签名、没有公证，首次打开必须展示 Gatekeeper 放行步骤。
+> **Honesty Note:** The installation segment from 1:00–1:12 corresponds to the self-contained installation package of v0.1. If you still use script installation when publishing, please replace this scene and narration with real steps, and do not pretend to be a "one-click installation" in the video. If the first guide and model download have not been completed, do not record the video in advance. v0.1 uses ad-hoc signatures, no notarization, and the Gatekeeper release steps must be shown when opening for the first time.
 
-## 口播完整版（配音用）
+## Full version of oral broadcast (for dubbing)
 
-> 打字一分钟四十字，说话一分钟两百四。中间差的时间，全浪费在输入法上了。
+> Typing is forty words per minute, speaking is two hundred and forty words per minute. The rest of the time is wasted on the input method.
 >
-> 尤其是给 Claude Code 写需求。中文、英文、技术名词混在一起，输入法切来切去，思路先断了。
+> Especially writing requirements for Claude Code. Chinese, English, and technical terms are mixed together, the input method is switched back and forth, and the train of thought is interrupted first.
 >
-> 所以我做了 Dictate。按住左 Option，直接说。松开就自动粘贴到光标处。
+> So I made Dictate. Hold down the left Option and just say. Release it and it will be automatically pasted to the cursor.
 >
-> 中英混说不用切输入法。Claude Code、SSE、EventSource 这些词，基本都能原样出来。
+> There is no need to switch to the input method when speaking Chinese and English. Words such as Claude Code, SSE, and EventSource can basically be expressed as they are.
 >
-> 它跑在本地，用 Qwen3-ASR 和 MLX，录音不上传，断网也能用。识别一般半秒到三秒。
+> It runs locally, using Qwen3-ASR and MLX. The recording is not uploaded and can be used even when the network is disconnected. Recognition usually takes half a second to three seconds.
 >
-> 菜单栏里能改热键、开自动回车、粘贴后恢复剪贴板。说话的时候，它还会自动静音背景音乐，说完再恢复。
+> In the menu bar, you can change hot keys, enable automatic carriage return, and restore the clipboard after pasting. It will also automatically mute the background music when speaking and then resume it after speaking.
 >
-> 常用技术名词可以加进热词表，识别更准。
+> Commonly used technical terms can be added to the hot word list for more accurate identification.
 >
-> 安装包是自包含的，首次启动会引导你授权麦克风、辅助功能、输入监控，并下载模型。Apple Silicon Mac，macOS 14 以上。
+> The installation package is self-contained, and first launch will guide you to authorize the microphone, accessibility, input monitoring, and download the model. Apple Silicon Mac, macOS 15 and above.
 >
-> 代码开源，GitHub 和 Gitee 都能找到，链接在简介。
+> The code is open source and can be found on GitHub and Gitee. The link is in the introduction.
 >
-> 按住说话，松手上屏。觉得有用的话，点个 star 或收藏。
+> Press and hold to speak, release the screen. If you find it useful, please give it a star or favorite it.
 
-## 关键镜头执行说明
+## Key shot execution instructions
 
-### Shot 01 · 钩子（0:00–0:05）
+### Shot 01 · Hook (0:00–0:05)
 
-- 黑底白字，等宽字体，数字逐个出现；不要花哨动效。
-- 第一帧就要有字，避免开头空白。
-- 键盘 SFX 与数字出现对齐；这里不要铺音乐，留白更有冲击力。
+- White text on a black background, monospaced fonts, numbers appearing one by one; no fancy animations.
+- There must be words in the first frame to avoid blank spaces at the beginning.
+- The keyboard SFX is aligned with the numbers; do not lay out music here, leaving it blank will have more impact.
 
-### Shot 02 · 痛点（0:05–0:15）
+### Shot 02 · Pain Points (0:05–0:15)
 
-- 真实录一段在 Claude Code 里敲需求，不要演得太夸张。
-- 保留一次输入法切换、一次删改；这是开发者最有共鸣的地方。
-- 终端字号 18–20pt，深色主题；隐藏用户名、私有路径、API Key。
-- 如果输入法候选框不好看，可以只保留一次切换，不要反复切。
+- Really record a paragraph and write down the requirements in Claude Code. Don't act too exaggerated.
+- Keep one input method switching and one deletion; this is the most sympathetic point for developers.
+- Terminal font size 18–20pt, dark theme; hide username, private path, API Key.
+- If the input method candidate box does not look good, you can only keep one switch and do not switch repeatedly.
 
-### Shot 03 · 第一次演示（0:15–0:25）
+### Shot 03 · First demonstration (0:15–0:25)
 
-- 先给菜单栏一个特写（麦克风图标），再按左 Option。
-- HUD 从屏幕底部升起，实时字幕逐字出现；不要后期加速。
-- 松手后切到终端，文字粘贴；保留 Tink / Pop 提示音。
-- 如果一次没识别好，重录，不要剪成“瞬间完成”。
+- First give the menu bar a close-up (microphone icon), then press left Option.
+- The HUD rises from the bottom of the screen and real-time subtitles appear verbatim; no post-acceleration.
+- After letting go, switch to the terminal and paste the text; keep the Tink/Pop prompt sound.
+- If it is not recognized correctly at the first try, re-record and do not cut it to "instantaneous completion".
 
-### Shot 04 · 中英混说（0:25–0:35）
+### Shot 04 · Chinese and English (0:25–0:35)
 
-- 用浏览器输入框或聊天窗口，字号放大到观众能看清。
-- 演示台词：**“把这个 API 的 response 改成 SSE，前端用 EventSource 接收，MCP 那边的配置先不动。”**
-- 重点展示结果里的英文术语没有被翻译成中文，也没有被拆成奇怪的中文音译。
+- Use a browser input box or chat window and enlarge the font size so that the audience can see it clearly.
+- Demonstration lines: **"Change the response of this API to SSE, use EventSource to receive it on the front end, and leave the configuration on the MCP side unchanged."**
+- The English terms in the highlighted results have not been translated into Chinese, nor have they been broken down into strange Chinese transliterations.
 
-### Shot 05 · 离线证明（0:35–0:45）
+### Shot 05 · Offline Proof (0:35–0:45)
 
-- 先关闭 Wi-Fi，给菜单栏网络图标一个特写。
-- 再说一句：**“断网也能用，录音不会上传。”**
-- 结果出来后，再打开 Wi-Fi；这一个镜头不要剪断，观众要看到 Wi-Fi 确实是关的。
-- 如果系统弹出“没有网络”提示，保留它，这是最好的证明。
+- Turn off Wi-Fi first and give a close-up of the network icon in the menu bar.
+- One more thing: **"It can be used even if the Internet is disconnected, and the recording will not be uploaded."**
+- After the results come out, turn on Wi-Fi; do not cut this shot, the audience must see that Wi-Fi is indeed turned off.
+- If the system pops up a "no network" prompt, keep it, this is the best proof.
 
-### Shot 06 · 菜单功能（0:45–0:55）
+### Shot 06 · Menu function (0:45–0:55)
 
-- 逐项打开/关闭，不要一次性全点。
-- 静音演示：先放一段音乐或视频，录音时声音消失，松手恢复；保留系统声音。
-- 不要展示个人配置、私有仓库名、聊天记录。
+- Turn on/off item by item, don't click them all at once.
+- Silent demonstration: Play a piece of music or video first, the sound will disappear during recording, and it will resume when you let go; the system sound will be retained.
+- Do not display personal configuration, private warehouse name, and chat history.
 
-### Shot 07 · 热词（0:55–1:00）
+### Shot 07 · Hot words (0:55–1:00)
 
-- 打开 `hotwords.txt`，展示 3–5 个词即可；不要展示很长的列表。
-- 说一句同时包含 “Claude Code” 和 “MCP” 的话，展示识别结果。
+- Open `hotwords.txt` and display 3–5 words; do not display a long list.
+- Say a sentence that contains both "Claude Code" and "MCP" and display the recognition results.
 
-### Shot 08 · 安装（1:00–1:12）
+### Shot 08 · Installation (1:00–1:12)
 
-- 用干净用户或虚拟机；至少用一个空的 Applications 目录。
-- 按真实顺序：下载 → 拖进 Applications → 首次打开 → Gatekeeper 放行 → 首次向导 → 三项授权 → 模型下载 → 重启。
-- v0.1 没有 Apple Developer ID 公证，首次打开会被 macOS 拦截；真实拍下「系统设置 → 隐私与安全性 → 仍要打开」，不要跳过或假装没这一步。
-- 模型下载如果很久，后期加速并标注“下载加速”；不要假装秒下。
-- 权限向导必须真实点击，不要 P 图。
+- Use a clean user or virtual machine; use at least an empty Applications directory.
+- In the actual order: Download → Drag into Applications → Open for the first time → Gatekeeper release → First time wizard → Three authorizations → Model download → Restart.
+- v0.1 does not have Apple Developer ID notarization, and it will be blocked by macOS when opening it for the first time; take a real photo of "System Settings → Privacy and Security → Open Still", do not skip or pretend not to do this step.
+- If it takes a long time to download the model, speed it up later and mark it as "download acceleration"; don't pretend to download it in seconds.
+- The permissions wizard must be clicked, not P-pictured.
 
-### Shot 09 · 开源（1:12–1:20）
+### Shot 09 · Open Source (1:12–1:20)
 
-- GitHub 页面：README 首屏、Releases、star 按钮。
-- Gitee 镜像页；不要展示个人账号信息、通知红点。
-- 可以给 star 按钮一个特写，但不要演“已经很多 star”。
+- GitHub page: README home screen, Releases, star button.
+- Gitee mirror page; do not display personal account information or notification red dots.
+- You can give the star button a close-up, but don't act like "there are already a lot of stars".
 
-### Shot 10 · 结束卡（1:20–1:30）
+### Shot 10 · End Card (1:20–1:30)
 
-- 3 秒静态：产品名 + slogan + GitHub / Gitee + 二维码。
-- 二维码指向项目主页或 Releases；上传前用手机扫一次，确认可扫。
-- 背景音乐渐弱，最后一帧停留 2 秒，方便 B 站推荐图截取。
+- 3 seconds static: product name + slogan + GitHub / Gitee + QR code.
+- The QR code points to the project homepage or Releases; scan it once with your mobile phone before uploading to confirm that it can be scanned.
+- The background music fades out, and the last frame stays for 2 seconds to facilitate the interception of recommended pictures for station B.
 
-## 剪辑节奏
+## Editing rhythm
 
-- 前 15 秒必须出现“按住说话 → 文字出现”的画面，不要拖到 30 秒后才演示。
-- 演示段每个镜头只讲一件事；不要在同一镜头里又改设置又演示输入。
-- 旁白和画面错开半拍：先说“按住左 Option”，画面再按；观众更容易跟上。
-- 字幕断句按口播停顿，不要按标点硬切。
-- 全片只保留一次“哇”的时刻（第一次自动粘贴）；后面是证明和功能，不要每个镜头都加特效。
+- The "Press and hold to speak → text appears" screen must appear in the first 15 seconds, do not delay the demonstration until 30 seconds.
+- In the demo segment, each shot only talks about one thing; do not change settings and demonstrate input in the same shot.
+- The narration and the screen are staggered by half a beat: first say "press and hold left Option", and then press the screen; it is easier for the audience to follow.
+- When subtitles are broken up, pause according to the spoken word, do not cut according to the punctuation.
+- Only keep one "wow" moment in the entire film (the first auto-paste); follow it with proof and functionality, don't add special effects to every shot.
 
-## 需要避免的表述
+## Expressions to avoid
 
-- 不要说“支持 Windows / Intel Mac”。
-- 不要说“自动更新”“云端同步”“会议记录”等尚未实现的功能。
-- 不要说“100% 准确”；说“中英混说和技术名词表现更好”。
-- 不要说“完全不用联网”；准确说法是“录音不上传，识别离线；首次下载模型需要联网”。
-- 不要把模型下载说成“安装即用”；首次启动要等模型下载完成。
+- Don't say "Windows/Intel Mac supported".
+- Don't talk about "automatic updates", "cloud synchronization", "meeting records" and other functions that have not yet been implemented.
+- Don't say "100% accurate"; say "Mixed Chinese and English and technical terms perform better".
+- Don't say "No need to connect to the Internet at all"; the accurate statement is "The recording is not uploaded and the recognition is offline; the first download of the model requires an Internet connection".
+- Do not refer to model download as "install and use"; first startup must wait until the model download is completed.

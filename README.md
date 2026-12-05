@@ -1,51 +1,49 @@
 # Dictate
 
-**Mac 上的本地听写键。按住自己选的键说话，松手，文字就到光标处。**
+Dictate is a local push-to-talk tool for Apple Silicon Macs. Hold a key of your choice, speak, then release to paste the transcript at your cursor. It works in Claude Code, editors, and other apps that accept pasted text. By default, you review the text and press Enter yourself.
 
-给 Claude Code 或其他终端工具提需求时，可以直接说：“先别改代码，帮我看看为什么这个 API 会发两次请求。”Dictate 会在悬浮窗显示识别过程，松键后把结果粘贴到当前输入框。默认由你检查文字、按回车发送。
+![Dictate shows the transcript in a floating window](assets/dictation-preview.png)
 
-![Dictate 原生悬浮窗显示一次本机识别结果](assets/dictation-preview.png)
+**[Download Dictate for Mac](https://github.com/bijingdabaihua/voice-dictate/releases/latest)** · [Report an issue](https://github.com/bijingdabaihua/voice-dictate/issues)
 
-**[下载 v0.1.0 安装包（DMG）](https://github.com/bijingdabaihua/voice-dictate/releases/download/v0.1.0/Dictate-0.1.0.dmg)** · [最新版本和校验文件](https://github.com/bijingdabaihua/voice-dictate/releases/latest) · [报告问题](https://github.com/bijingdabaihua/voice-dictate/issues)
+Requires Apple Silicon and macOS 15 or later. The first launch downloads a roughly 1.8 GB Qwen3-ASR model. After setup, Dictate runs recognition locally with MLX and does not upload recordings.
 
-适用于 **Apple Silicon Mac（M1 或更新）和 macOS 15 或更新版本**。安装包自带运行环境。首次联网下载约 1.8 GB 的 Qwen3-ASR 模型，之后由 MLX 在本机识别。
+## First time use
 
-## 第一次使用
+1. Open DMG, drag **Dictate** into "Applications" and launch it from there. The current version has not been notarized by Apple; if it is intercepted, you can find the startup record in "System Settings → Privacy and Security" and select "Open Anyway".
+2. Follow the wizard to download the model, and turn on **microphone** (recording), **input monitoring** (monitoring dictation keys), and **Accessibility** (pasting text). If prompted to restart, exit and reopen Dictate.
+3. Put the cursor into the terminal, editor or chat input box. By default, press and hold **Left Option** to speak, release to view the results.
 
-1. 打开 DMG，把 **Dictate** 拖进「应用程序」，从那里启动。当前版本未经 Apple 公证；若被拦截，可在「系统设置 → 隐私与安全性」中找到本次启动记录，选择「仍要打开」。
-2. 按向导下载模型，并开启 **麦克风**（录音）、**输入监控**（监听听写键）、**辅助功能**（粘贴文字）。如果提示重启，退出并重新打开 Dictate。
-3. 把光标放进终端、编辑器或聊天输入框。默认按住 **左 Option** 说话，松开后查看结果。
+### Change to your own dictation key
 
-### 换成自己的听写键
+Click the Dictate icon in the menu bar → **Rebind Hotkey…** → Click the key you want to use. Then press and hold this key to start dictation, release it to end, and the selection will be automatically saved. Supports a single ordinary key or commonly used modifier key. It is recommended to choose an infrequently used one: ordinary keys may still be received by the current application.
 
-点击菜单栏的 Dictate 图标 → **重新绑定热键…** → 按一下想用的键。之后按住这个键开始听写，松开结束，选择会自动保存。支持单个普通键或常用修饰键，建议选不常用的一颗：普通键仍可能被当前应用接收。
+### Daily use
 
-### 日常使用
+- **Cancel this dictation**: Press Esc while holding down the dictation key (except when the dictation key itself is set to Esc).
+- **Chinese and English mixed**: Click "Edit Hotwords…" in the menu and add project names or abbreviations that are easy to hear, such as Claude Code, MCP.
+- **Paste and Send**: Restore the previous clipboard by default after pasting. "Enter automatically after speaking" can be turned on separately in the menu.
+- **Privacy**: The recording is processed in memory, Dictate does not upload the audio, and the log does not write the recognition text by default.
 
-- **取消本次听写**：按住听写键时按 Esc（听写键本身设为 Esc 时除外）。
-- **中英混说**：在菜单里点「编辑热词…」，加入容易听错的项目名或缩写，例如 Claude Code、MCP。
-- **粘贴与发送**：粘贴后默认恢复先前的剪贴板。菜单里可单独开启「说完自动回车」。
-- **隐私**：录音在内存中处理，Dictate 不上传音频，日志默认不写识别正文。
+## Configuration and hot words
 
-## 配置与热词
+Configuration file: `~/Library/Application Support/Dictate/config.json`
+Hot word file: `~/Library/Application Support/Dictate/hotwords.txt` (the menu "Edit Hotwords…" can be opened directly)
 
-配置文件：`~/Library/Application Support/Dictate/config.json`
-热词文件：`~/Library/Application Support/Dictate/hotwords.txt`（菜单「编辑热词…」可直接打开）
+Common configuration items:
 
-常用配置项：
-
-| 字段 | 默认值 | 说明 |
+| Field | Default Value | Description |
 | --- | --- | --- |
-| `hotkey_keycode` | `58` | 触发热键的 keycode，默认左 Option |
-| `language` | `"Chinese"` | `"Chinese"` 强制中文；`"English"` 强制英文；`"auto"` 交给模型判断 |
-| `auto_enter` | `false` | 粘贴后自动按回车 |
-| `restore_clipboard` | `true` | 粘贴后恢复原剪贴板内容 |
-| `mute_audio` | `true` | 录音时静音系统输出 |
-| `model` | `"Qwen3-ASR-0.6B"` | 模型目录名，可换成 1.7B |
-| `device` | `null` | 输入设备编号；`null` 使用系统默认麦克风 |
-| `max_record_seconds` | `60` | 单次录音上限 |
+| `hotkey_keycode` | `58` | The keycode that triggers the hotkey, default left Option |
+| `language` | `"Chinese"` | `"Chinese"` forces Chinese; `"English"` forces English; `"auto"` leaves it to the model for judgment |
+| `auto_enter` | `false` | Automatically press enter after pasting |
+| `restore_clipboard` | `true` | Restore the original clipboard content after pasting |
+| `mute_audio` | `true` | Mute system output during recording |
+| `model` | `"Qwen3-ASR-0.6B"` | Model directory name, can be changed to 1.7B |
+| `device` | `null` | Enter the device number; `null` uses the system default microphone |
+| `max_record_seconds` | `60` | Single recording limit |
 
-热词每行一个，只放**模型真的容易听错**的专有名词：
+Add one term per line. Use terms the model often mishears.
 
 ```
 Claude Code
@@ -53,16 +51,16 @@ MCP
 cc-connect
 ```
 
-热词不是越多越好。列表过长可能让流式解码复读热词，甚至把常见词识别错。
+Keep the hotword list short. A list that is too long may cause streaming decoding to repeat hot words or even misidentify common words.
 
-### 想听写英文
+### Want to dictate English
 
-把 `language` 改成 `"English"`，重启 App。中英混说时建议保持 `"Chinese"`，
-英文技术名词一般会原样保留。
+Change `language` to `"English"` and restart the App. It is recommended to keep `"Chinese"` when speaking a mixture of Chinese and English.
+English technical terms are generally left unchanged.
 
-### 换更大的模型
+### Change to a larger model
 
-0.6B 速度最快。追求准确率可以下载 1.7B：
+0.6B is the fastest. If you are pursuing accuracy, you can download 1.7B:
 
 ```bash
 HF_ENDPOINT=https://hf-mirror.com .venv/bin/hf download \
@@ -70,42 +68,42 @@ HF_ENDPOINT=https://hf-mirror.com .venv/bin/hf download \
   "$HOME/Library/Application Support/Dictate/models/Qwen3-ASR-1.7B"
 ```
 
-然后把 `config.json` 里的 `model` 改成 `"Qwen3-ASR-1.7B"`，重启 App。
+Then change the `model` in `config.json` to `"Qwen3-ASR-1.7B"` and restart the App.
 
-## 常见问题
+## FAQ
 
-**热键没反应**
+**Hotkey not responding**
 
-打开菜单「检查权限」，确认麦克风、辅助功能、输入监控都显示「已授权」。
-辅助功能和输入监控是两个列表，别只开一个。
+Open the menu "Check Permissions" and confirm that the microphone, Accessibility, and input monitoring all display "Authorized".
+Auxiliary functions and input monitoring are two lists, don't open just one.
 
-**为什么权限老是失效？**
+**Why do permissions always fail? **
 
-当前安装包使用临时签名。更新或替换应用后，macOS 可能要求重新授权。请从「应用程序」启动 Dictate，用菜单里的「检查权限」查看缺少哪一项；必要时在系统设置中移除旧条目，再为当前应用授权。
+The current installation package uses a temporary signature. After updating or replacing an app, macOS may require reauthorization. Please start Dictate from "Applications" and use "Check Permissions" in the menu to see which item is missing; if necessary, remove the old entry in the system settings and authorize the current application.
 
-**麦克风突然录不到声音**
+**Microphone suddenly cannot record sound**
 
-先确认麦克风真的连上了：打开「系统设置 → 声音 → 输入」，看设备列表里
-有没有你的耳机或 USB 麦克风。Mac mini 没有内置麦克风，需要外接。
+First make sure the microphone is really connected: open "System Settings → Sound → Input" and look at the device list
+Do you have headphones or a USB microphone. Mac mini does not have a built-in microphone and requires an external microphone.
 
-如果设备在系统里正常显示，但 App 仍提示录音失败：菜单里点
-「重新连接麦克风」，它会重新初始化音频系统。仍然不行时再点「重启 App」。
-长时间运行、休眠唤醒或热插拔音频设备后，音频子系统可能进入异常状态。
+If the device displays normally in the system, but the App still prompts that the recording failed: click on
+"Reconnect Microphone", which will reinitialize the audio system. If it still doesn't work, click "Restart App".
+After long-term operation, sleep wake-up, or hot-plugging of audio devices, the audio subsystem may enter an abnormal state.
 
-**第一次识别很慢**
+**The first recognition is very slow**
 
-模型首次加载需要几秒到十几秒，之后会常驻内存。菜单栏显示沙漏时请稍等。
+It takes a few seconds to more than ten seconds to load the model for the first time, and it will remain in memory thereafter. Please wait while the hourglass appears on the menu bar.
 
-**公司电脑 / 受管 Mac 无法授权**
+**Company Computer/Managed Mac Unable to authorize**
 
-辅助功能和输入监控可能被 MDM 策略禁用，需要联系 IT。
+Accessibility and input monitoring may be disabled by MDM policy, requiring contacting IT.
 
-**卸载**
+**Uninstall**
 
-退出 App，删除 `/Applications/Dictate.app`，再按需删除
-`~/Library/Application Support/Dictate/` 和 `~/Library/Logs/Dictate/`。
+Exit the App, delete `/Applications/Dictate.app`, and then delete as needed
+`~/Library/Application Support/Dictate/` and `~/Library/Logs/Dictate/`.
 
-## 从源码运行
+## Run from source code
 
 ```bash
 git clone https://github.com/bijingdabaihua/voice-dictate.git
@@ -116,57 +114,57 @@ python3.12 -m venv .venv
 .venv/bin/python dictate.py
 ```
 
-首次运行同样会打开设置向导并下载模型。开发时直接改 `dictate.py` 后重启进程即可。
+The first run will also open the setup wizard and download the model. During development, just change `dictate.py` and restart the process.
 
 ```bash
 make test    # pytest
 make lint    # ruff
-make run     # 直接用 .venv 运行
+make run # Run directly with .venv
 ```
 
-### 构建 App
+### Build App
 
 ```bash
-./packaging/build-app.sh          # 自包含 App + DMG，输出到 dist/
-SKIP_DMG=1 ./packaging/build-app.sh   # 只构建 .app
-./packaging/build-dev-app.sh      # 开发用 App，依赖仓库 .venv
+./packaging/build-app.sh # Self-contained App + DMG, output to dist/
+SKIP_DMG=1 ./packaging/build-app.sh # Only build .app
+./packaging/build-dev-app.sh # App for development, dependent warehouse .venv
 ```
 
-自包含构建会下载可移植 Python 和依赖，首次较慢；之后有缓存。
-有 Developer ID 时可以这样签名：
+Self-contained builds download portable Python and dependencies, which is slow the first time; cached thereafter.
+When you have a Developer ID, you can sign like this:
 
 ```bash
 CODESIGN_IDENTITY="Developer ID Application: Your Name (TEAMID)" \
   ./packaging/build-app.sh
 ```
 
-## 项目结构
+## Project structure
 
 ```
-dictate.py                 # 菜单栏 App 主体（录音、识别、粘贴、HUD、设置向导）
-assets/make-icon.py        # 生成单色 App 图标
-packaging/launcher.c       # App 启动壳
-packaging/Info.plist       # Bundle 信息与权限说明
-packaging/build-app.sh     # 自包含构建 + DMG
-packaging/build-dev-app.sh # 开发用构建
-download-model.sh          # 从命令行下载模型
-requirements.txt           # 开发依赖
-requirements-app.txt       # App 内打包的直接依赖
-tests/                     # 核心逻辑测试
-docs/video/                # B 站介绍视频脚本、分镜、字幕
-docs/product-review.md     # 发布前的产品评审与路线图
+dictate.py # Menu bar App main body (recording, recognition, paste, HUD, setup wizard)
+assets/make-icon.py # Generate monochrome App icon
+packaging/launcher.c # App startup shell
+packaging/Info.plist # Bundle information and permission description
+packaging/build-app.sh # Self-contained build + DMG
+packaging/build-dev-app.sh # Build for development
+download-model.sh # Download the model from the command line
+requirements.txt # Development dependencies
+requirements-app.txt # Direct dependencies packaged within the App
+tests/ # Core logic tests
+docs/video/ # Station B introduces video scripts, storyboards, and subtitles
+docs/product-review.md # Pre-release product review and roadmap
 ```
 
-## 致谢
+## Acknowledgments
 
-- [Qwen3-ASR](https://github.com/QwenLM/Qwen3-ASR) — 语音识别模型
-- [mlx-qwen3-asr](https://github.com/moona3k/mlx-qwen3-asr) — MLX 推理实现
-- [MLX](https://github.com/ml-explore/mlx) — Apple Silicon 机器学习框架
-- [rumps](https://github.com/jaredks/rumps) — 菜单栏 App 封装
-- [PyObjC](https://github.com/ronaldoussoren/pyobjc) — macOS 原生 API 绑定
+- [Qwen3-ASR](https://github.com/QwenLM/Qwen3-ASR) — Speech recognition model
+- [mlx-qwen3-asr](https://github.com/moona3k/mlx-qwen3-asr) — MLX inference implementation
+- [MLX](https://github.com/ml-explore/mlx) — Apple Silicon machine learning framework
+- [rumps](https://github.com/jaredks/rumps) — Menu bar App packaging
+- [PyObjC](https://github.com/ronaldoussoren/pyobjc) — macOS native API bindings
 
-第三方组件的许可证见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+Licenses for third-party components are found in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-## 许可证
+## License
 
 [MIT](LICENSE) © 2026 bijingdabaihua

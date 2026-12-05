@@ -1,4 +1,4 @@
-# 只用于 CI 的 lint/test；不安装 mlx 和模型运行时。
+# only for CI of lint/test;Do not install mlx and model runtime.
 numpy>=1.26
 rumps>=0.4
 pyobjc-core>=10

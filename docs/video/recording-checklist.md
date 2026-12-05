@@ -1,175 +1,175 @@
-# Dictate 90 秒视频 · 录制检查清单
+# Dictate 90 second video · Recording checklist
 
-## 一、录制前
+## 1. Before recording
 
-### 机器与环境
+### Machine and environment
 
-- [ ] Apple Silicon Mac（M1 及以上），macOS 14+
-- [ ] 显示器分辨率设为 1920×1080 或 2560×1440，最终统一导出 1080p
-- [ ] 关闭「勿扰模式」以外的所有通知：系统通知、微信、飞书、Slack、邮件
-- [ ] 打开「勿扰模式」，确认录制过程中不会弹出通知
-- [ ] 桌面清空：只留演示用的项目、终端、浏览器
-- [ ] Dock 设为自动隐藏，或只保留必要的几个图标
-- [ ] 菜单栏清理：移除个人软件图标、VPN、同步盘、密码管理器等
-- [ ] 浏览器用干净的用户配置：无个人书签、无历史记录、无登录态
-- [ ] 演示项目用专门的 demo 仓库，隐藏真实用户名、私有路径、API Key
-- [ ] 关闭 iCloud 桌面同步和任何会在录制中弹窗的软件
+- [ ] Apple Silicon Mac (M1 and above), macOS 15+
+- [ ] Set the display resolution to 1920×1080 or 2560×1440, and finally export to 1080p
+- [ ] Turn off all notifications except "Do Not Disturb Mode": system notifications, WeChat, Feishu, Slack, and email
+- [ ] Turn on "Do Not Disturb" and confirm that notifications will not pop up during recording.
+- [ ] Clear the desktop: leaving only demonstration projects, terminals, and browsers
+- [ ] Set the Dock to automatically hide, or keep only the necessary icons
+- [ ] Menu bar cleaning: remove personal software icons, VPN, sync disk, password manager, etc.
+- [ ] Browser with clean user configuration: no personal bookmarks, no history, no login status
+- [ ] The demonstration project uses a dedicated demo warehouse to hide the real user name, private path, and API Key.
+- [ ] Turn off iCloud desktop sync and any software that pops up during recording
 
-### 录制软件
+### Recording software
 
-- [ ] OBS Studio 30+ 或 Screen Studio（推荐 OBS，免费可控）
-- [ ] OBS 输出：1920×1080，60fps，H.264，CBR 30–50 Mbps
-- [ ] 音频：48kHz，双音轨（音轨 1 麦克风，音轨 2 系统声音）
-- [ ] 录制到本地 SSD，预留至少 10GB 空间
-- [ ] 首次使用 OBS 需要在「系统设置 → 隐私与安全性 → 屏幕录制」授权
-- [ ] 先录 10 秒测试片，回放确认画面清晰、没有掉帧、声音正常
+- [ ] OBS Studio 30+ or Screen Studio (OBS recommended, free and controllable)
+- [ ] OBS output: 1920×1080, 60fps, H.264, CBR 30–50 Mbps
+- [ ] Audio: 48kHz, dual audio tracks (Track 1 Microphone, Track 2 System Sound)
+- [ ] Record to local SSD, reserve at least 10GB space
+- [ ] When using OBS for the first time, you need to authorize it in "System Settings → Privacy and Security → Screen Recording"
+- [ ] First record a 10-second test clip and play it back to confirm that the picture is clear, there is no frame drop, and the sound is normal.
 
-### 麦克风与声音
+### Microphone and Sound
 
-- [ ] USB 电容麦或 EarPods 麦克风，离嘴 10–15cm
-- [ ] 加防喷罩；没有的话，说话时稍微偏开麦克风
-- [ ] 输入电平峰值控制在 -12dB 到 -6dB，不要爆音
-- [ ] 录 10 秒环境底噪，后期降噪用
-- [ ] 旁白单独录，不要和屏幕操作同时录；操作声后期再对
-- [ ] 录旁白时关空调、风扇、键盘声；手机静音
+- [ ] USB condenser mic or EarPods microphone, 10–15cm from mouth
+- [ ] Add a pop filter; if not, turn the microphone slightly away when speaking
+- [ ] The input level peak value is controlled between -12dB and -6dB, without popping sound.
+- [ ] Record 10 seconds of ambient noise for later noise reduction
+- [ ] Record the narration separately, do not record it at the same time as the screen operations; the operation sounds will be recorded later.
+- [ ] Turn off the air conditioner, fan, and keyboard sound when recording narration; mute the phone
 
-### App 状态
+### App Status
 
-- [ ] 提前完成三项授权：麦克风、辅助功能、输入监控
-- [ ] 授权后重启一次 App，确认热键真的能用
-- [ ] 模型已下载完成，菜单栏状态是「就绪」
-- [ ] 热键设为左 Option
-- [ ] 语言设为 Chinese
-- [ ] 热词表放入：Claude Code、MCP、cc-connect
-- [ ] 「说完自动回车」关闭
-- [ ] 「粘贴后恢复剪贴板」打开
-- [ ] 「听写时静音其他声音」打开
-- [ ] 连续测试 3 次完整流程：按住 → 说话 → 松手 → 粘贴
-- [ ] 确认录制期间不会弹出权限请求或系统授权框
+- [ ] Complete three authorizations in advance: microphone, auxiliary function, input monitoring
+- [ ] Restart the App after authorization to confirm that the hotkeys really work
+- [ ] The model has been downloaded and the menu bar status is "Ready"
+- [ ] hotkey set to left Option
+- [ ] Language is set to Chinese
+- [ ] Add to the hot word list: Claude Code, MCP, cc-connect
+- [ ] "Automatic Enter" is closed
+- [ ] "Restore Clipboard after Pasting" is turned on
+- [ ] "Mute other sounds during dictation" is turned on
+- [ ] Test the complete process 3 times in succession: press and hold → speak → release → paste
+- [ ] Confirm that no permission request or system authorization box will pop up during recording
 
-### 演示素材
+### Demonstration material
 
-- [ ] Claude Code 终端打开一个 demo 项目，字号 18–20pt
-- [ ] 浏览器打开一个空白输入框或聊天窗口，字号放大
-- [ ] 准备 3 句演示台词（见下）
-- [ ] 准备一段可播放的音乐/视频，用于静音演示
-- [ ] 准备 `hotwords.txt` 的编辑器窗口
-- [ ] 准备 GitHub 仓库页和 Gitee 镜像页
-- [ ] 二维码指向项目主页或 Releases，提前用手机扫一次
+- [ ] Claude Code terminal opens a demo project, font size 18–20pt
+- [ ] The browser opens a blank input box or chat window, and the font size is enlarged.
+- [ ] Prepare 3 lines of demonstration (see below)
+- [ ] Prepare a playable music/video for silent presentation
+- [ ] Prepare the editor window for `hotwords.txt`
+- [ ] Prepare GitHub warehouse page and Gitee mirror page
+- [ ] The QR code points to the project homepage or Releases, scan it with your mobile phone in advance
 
-### 三句演示台词
+### Three demonstration lines
 
-1. 帮我把这个接口改成流式输出，加上错误处理和单元测试。
-2. 把这个 API 的 response 改成 SSE，前端用 EventSource 接收，MCP 那边的配置先不动。
-3. 断网也能用，录音不会上传。
+1. Help me change this interface to streaming output, add error handling and unit testing.
+2. Change the response of this API to SSE, use EventSource to receive it on the front end, and leave the configuration on the MCP side unchanged for now.
+3. It can be used even when the Internet is disconnected, and the recording will not be uploaded.
 
-> 台词不要背得太顺，保留一点自然停顿；但不要有“呃、那个”太多。
+> Don’t recite the lines too smoothly, keep some natural pauses; but don’t have too many “uh, that”s.
 
-## 二、录制中
+## 2. Recording
 
-### 通用
+### General
 
-- [ ] 每个镜头单独录，开机先报板：「Shot 03，take 02」
-- [ ] 每个镜头多录 2 秒头尾，方便剪辑
-- [ ] 鼠标移动放慢，点击前停半秒，让观众看清位置
-- [ ] 不要快速晃鼠标；需要时用 Screen Studio 的鼠标高亮/缩放
-- [ ] 不要在录制中切换分辨率、缩放比例或深浅色模式
-- [ ] 不要展示真实姓名、邮箱、公司名、私有仓库、聊天内容
+- [ ] Each shot is recorded separately, and the announcement board is announced at startup: "Shot 03, take 02"
+- [ ] Record 2 more seconds of beginning and end of each shot to facilitate editing
+- [ ] Slow down the mouse movement and pause for half a second before clicking to allow the audience to see the position clearly
+- [ ] Don't move the mouse quickly; use Screen Studio's mouse highlight/zoom when needed
+- [ ] Do not switch resolution, scaling, or light and dark modes while recording
+- [ ] Do not display your real name, email address, company name, private warehouse, or chat content
 
-### 演示镜头
+### Demonstration footage
 
-- [ ] Shot 03：先特写菜单栏，再按左 Option；HUD 实时字幕要完整入镜
-- [ ] Shot 03：松手后等文字真正粘贴出来再停止录制
-- [ ] Shot 04：中英混说时，镜头要能看清英文术语没有被翻译
-- [ ] Shot 05：先关 Wi-Fi，给菜单栏网络图标特写；结果出来后再开 Wi-Fi
-- [ ] Shot 06：静音演示保留系统声音，让观众听到音乐消失又恢复
-- [ ] Shot 07：热词文件只展示 3–5 行，不要露出个人词表
-- [ ] 所有演示保留真实延迟；如果后期加速，画面上标注「加速」
+- [ ] Shot 03: Close up the menu bar first, then press the left Option; HUD real-time subtitles must be completely in the shot
+- [ ] Shot 03: After letting go, wait until the text is actually pasted before stopping recording.
+- [ ] Shot 04: When Chinese and English are mixed, the camera must be able to see clearly that the English terms have not been translated
+- [ ] Shot 05: Turn off Wi-Fi first and close up the network icon in the menu bar; turn on Wi-Fi after the results are out
+- [ ] Shot 06: Silent demonstration retains system sound, allowing the audience to hear the music disappear and resume
+- [ ] Shot 07: Only display 3-5 lines of the hot word file, do not reveal your personal word list
+- [ ] All demonstrations retain the real delay; if it is accelerated later, the screen will be marked with "acceleration"
 
-### 声音
+### Sound
 
-- [ ] 录到 App 的 Tink / Pop 提示音（系统音轨）
-- [ ] 如果没录到，后期在对应时间点补音效
-- [ ] 每个镜头录完回放一次，确认没有爆音、没有键盘撞击声
-- [ ] 旁白和操作分开录时，旁白语速比平时慢 10%
+- [ ] Tink/Pop prompt sound recorded to the App (system audio track)
+- [ ] If it is not recorded, the sound effect will be added at the corresponding time later.
+- [ ] Play back each shot once to make sure there is no popping sound or keyboard impact.
+- [ ] When the narration and operation are recorded separately, the narration speed is 10% slower than usual.
 
-## 三、录制后
+## 3. After recording
 
-### 剪辑
+### Clip
 
-- [ ] 时间线：1920×1080，60fps
-- [ ] 成片控制在 88–92 秒；B 站 90 秒完播率最好
-- [ ] 前 3 秒必须有字或动作，不要黑屏停留
-- [ ] 15 秒内出现第一次「按住说话 → 文字出现」
-- [ ] 剪掉等待模型加载、权限弹窗、输入法候选框停留过久的片段
-- [ ] 转场只用硬切和轻微 whoosh，不要花哨转场
-- [ ] 屏幕文字用思源黑体 / PingFang SC Bold，白字黑描边，最多两行
+- [ ] Timeline: 1920×1080, 60fps
+- [ ] The finished film is controlled at 88-92 seconds; Station B has the best completion rate in 90 seconds
+- [ ] There must be words or actions in the first 3 seconds, do not stay in black screen
+- [ ] The first "Press and hold to speak → text appears" appears within 15 seconds
+- [ ] Cut out segments that wait for model loading, permission pop-ups, and input method candidate boxes that stay too long
+- [ ] Use only hard cuts and slight whoosh for transitions, no fancy transitions
+- [ ] The screen text is written in PingFang SC Bold, with white text and black strokes, up to two lines.
 
-### 字幕
+### Subtitles
 
-- [ ] 导入 `subtitles.srt`，逐句校对时间码
-- [ ] 烧录中文字幕；B 站自动字幕准确率不稳定，不要依赖
-- [ ] 每行 16–20 字，最多两行；不要挡住 HUD 和菜单栏
-- [ ] 技术名词保留英文原样：Claude Code、SSE、EventSource、MCP、Qwen3-ASR、MLX
+- [ ] Import `subtitles.srt` and proofread the time code sentence by sentence
+- [ ] Burn Chinese subtitles; the accuracy of automatic subtitles at station B is unstable, do not rely on it
+- [ ] 16–20 words per line, maximum two lines; do not block HUD and menu bar
+- [ ] Technical terms remain as they are in English: Claude Code, SSE, EventSource, MCP, Qwen3-ASR, MLX
 
-### 音频
+### Audio
 
-- [ ] 旁白响度 -16 到 -14 LUFS，音乐压低到 -28 到 -24 LUFS
-- [ ] 整体导出 -14 LUFS，真峰值 -1dBTP
-- [ ] 音乐无人声、无版权风险；优先 B 站音乐库 / Uppbeat / Artlist
-- [ ] 音乐在 0:00–0:15 留白或极轻，0:15 进入，1:20 渐弱
-- [ ] 保留 Tink / Pop / 键盘 / 点击声，但不要盖过旁白
+- [ ] Narration loudness -16 to -14 LUFS, music down to -28 to -24 LUFS
+- [ ] Overall export -14 LUFS, true peak -1dBTP
+- [ ] Music has no voice and no copyright risk; priority is given to Bilibili Music Library / Uppbeat / Artlist
+- [ ] The music is blank or very soft from 0:00–0:15, enters at 0:15, and fades out at 1:20
+- [ ] Keep Tink/Pop/Keyboard/Click sounds, but don't overpower the narration
 
-### 画面
+### Screen
 
-- [ ] 轻微提对比度，不要压死黑色，终端文字必须清楚
-- [ ] 不要在整段画面上加滤镜或暗角
-- [ ] 关键界面可加 1.05–1.1 倍缓慢推近，不要频繁缩放
-- [ ] 检查每一帧：没有通知、没有个人路径、没有 API Key
+- [ ] Slightly increase the contrast, do not overpower the black, and the terminal text must be clear
+- [ ] Do not add filters or vignetting to the entire frame
+- [ ] Key interfaces can be zoomed in slowly by 1.05–1.1 times, and do not zoom in frequently.
+- [ ] Check every frame: no notifications, no personal paths, no API Keys
 
-### 导出
+### Export
 
 - [ ] H.264，1920×1080，60fps，16:9，12–20 Mbps
-- [ ] 音频 AAC 320kbps，48kHz
-- [ ] 文件名：`dictate-bilibili-v1.mp4`
-- [ ] 导出后完整看一遍，确认字幕、声音、画面都对
+- [ ] Audio AAC 320kbps, 48kHz
+- [ ] File name: `dictate-bilibili-v1.mp4`
+- [ ] After exporting, read it completely and confirm that the subtitles, sounds, and images are correct.
 
-## 四、B-roll 镜头清单
+## 4. B-roll shot list
 
-- [ ] 菜单栏图标五种状态：加载中、就绪、录音中、识别中、错误
-- [ ] 悬浮窗从小变高，实时字幕逐字出现
-- [ ] 松手后文字自动粘贴到终端
-- [ ] 菜单栏展开：热键、自动回车、恢复剪贴板、静音
-- [ ] 背景音乐播放中被静音，松手后恢复
-- [ ] `hotwords.txt` 编辑器窗口
-- [ ] 关闭 Wi-Fi 后的菜单栏
-- [ ] 首次运行向导的三项权限（如果已实现）
-- [ ] 模型下载进度条（如果已实现）
-- [ ] GitHub 仓库页、README、Releases、star 按钮
-- [ ] Gitee 镜像页
-- [ ] 结束卡二维码特写
+- [ ] Five statuses of the menu bar icon: loading, ready, recording, recognizing, error
+- [ ] The floating window increases from small to high, and real-time subtitles appear word by word.
+- [ ] The text will be automatically pasted to the terminal after letting go.
+- [ ] Menu bar expansion: hotkeys, automatic carriage return, restore clipboard, mute
+- [ ] The background music is muted during playback and will be restored after letting go.
+- [ ] `hotwords.txt` editor window
+- [ ] Menu bar after turning off Wi-Fi
+- [ ] Three permissions for the first run wizard (if implemented)
+- [ ] Model download progress bar (if implemented)
+- [ ] GitHub warehouse page, README, Releases, star button
+- [ ] Gitee mirror page
+- [ ] End card QR code close-up
 
-## 五、常见翻车点
+## 5. Common rollover points
 
-- **录制中弹出权限请求**：提前授权并重启 App，录制前再测一次。
-- **重建 App 后权限失效**：ad-hoc 签名变化会作废旧授权；录制前不要重新 build。
-- **Wi-Fi 关掉后 OBS 停止**：确认录制到本地，不要录到云端/网络盘。
-- **通知入镜**：勿扰模式 + 关闭微信/飞书/Slack。
-- **麦克风爆音**：降低输入增益，离麦远一点，录完必回放。
-- **鼠标太快**：观众看不清点击位置；放慢，必要时后期放大。
-- **HUD 字太小**：录制时把 HUD 放大或后期裁切放大，但不要失真。
-- **分辨率不匹配**：显示器是 2560×1440 时，OBS 输出仍设 1920×1080；不要录成 4K 再压。
-- **音乐版权**：不要用流行歌、影视原声；用 B 站音乐库或明确可商用的曲库。
-- **夸大功能**：不要加自动更新、Windows、云端同步等未实现功能的字幕。
-- **假装一键安装**：如果首版仍是脚本安装，就如实拍脚本安装；观众能看出来。
+- **Permission request pops up during recording**: Authorize in advance and restart the App, and test again before recording.
+- **Permissions become invalid after rebuilding the App**: ad-hoc signature changes will invalidate old authorizations; do not rebuild before recording.
+- **OBS stops after Wi-Fi is turned off**: Confirm to record to local, do not record to cloud/network disk.
+- **Notification in camera**: Do Not Disturb mode + close WeChat/Feishu/Slack.
+- **Microphone popping**: Reduce the input gain, stay away from the microphone, and playback after recording.
+- **Mouse too fast**: The audience cannot see the click position clearly; slow down and zoom in later if necessary.
+- **HUD font is too small**: Enlarge the HUD during recording or crop it later, but do not distort it.
+- **Resolution mismatch**: When the monitor is 2560×1440, the OBS output is still set to 1920×1080; do not record to 4K and then press.
+- **Music Copyright**: Do not use pop songs, film and television original sounds; use Bilibili music library or music library that is clearly commercially available.
+- **Exaggerated functions**: Do not add subtitles with unrealized functions such as automatic updates, Windows, and cloud synchronization.
+- **Pretend one-click installation**: If the first version is still a script installation, it will be like a real script installation; the audience can see it.
 
-## 六、上传前最后检查
+## 6. Final check before uploading
 
-- [ ] 标题不超过 80 字，包含「macOS」「语音输入」「Claude Code」中的至少两个
-- [ ] 封面 16:9，大字在安全区内，手机端能看清
-- [ ] 简介含 GitHub / Gitee 链接、系统要求、权限说明
-- [ ] 标签 10 个以内，和内容相关
-- [ ] 置顶评论含项目地址和排错说明
-- [ ] 分区：科技 → 计算机技术
-- [ ] 发布时间：工作日 19:00–22:00 或周末 20:00
-- [ ] 发布后 1 小时内回复评论，收集安装/权限问题
+- [ ] The title should not exceed 80 words and contain at least two of "macOS", "voice input" and "Claude Code"
+- [ ] Cover 16:9, large characters are in the safe area, and can be seen clearly on the mobile phone
+- [ ] Introduction including GitHub/Gitee link, system requirements, permission description
+- [ ] tags within 10, related to the content
+- [ ] Pinned comments include project address and troubleshooting instructions
+- [ ] Division: Technology → Computer Technology
+- [ ] Release time: 19:00–22:00 on weekdays or 20:00 on weekends
+- [ ] Reply to comments within 1 hour of posting to collect installation/permissions issues

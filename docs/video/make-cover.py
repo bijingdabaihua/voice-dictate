@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""生成 B 站封面：深色底 + 大字「按住说话 / 松手上屏」。
+"""generate B Site cover: dark background + The big words ”Press and speak / Release the screen.”
 
-只依赖 macOS 自带的 PyObjC：
+only depends on macOS Comes with it PyObjC：
 
     .venv/bin/python docs/video/make-cover.py
 
-输出 docs/video/cover-1920x1080.png。
+output docs/video/cover-1920x1080.png。
 """
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ from AppKit import (
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "cover-1920x1080.png"
 W, H = 1920, 1080
-ACCENT = (0.37, 0.92, 0.83, 1.0)  # 青绿
+ACCENT = (0.37, 0.92, 0.83, 1.0)  # Green
 
 
 def color(r, g, b, a=1.0):
@@ -82,13 +82,13 @@ def draw() -> None:
         NSGraphicsContext.graphicsContextWithBitmapImageRep_(rep)
     )
 
-    # 背景：近黑，右侧略亮，避免死黑
+    # Background: nearly black, slightly brighter on the right side to avoid dead darkness
     color(0.035, 0.035, 0.045).set()
     NSBezierPath.fillRect_(NSMakeRect(0, 0, W, H))
     color(0.06, 0.07, 0.08).set()
     NSBezierPath.bezierPathWithOvalInRect_(NSMakeRect(1180, -260, 1100, 1100)).fill()
 
-    # 顶部小字
+    # Small print at top
     draw_text(
         "DICTATE  /  macOS",
         NSMakeRect(132, H - 156, 900, 40),
@@ -98,33 +98,33 @@ def draw() -> None:
         tracking=4.0,
     )
 
-    # 标题
+    # Title
     draw_text(
-        "按住说话",
+        "Hold to Speak",
         NSMakeRect(120, 470, 1500, 260),
-        208,
+        144,
         color(0.98, 0.98, 1.0),
         bold=True,
         tracking=-6.0,
     )
     draw_text(
-        "松手上屏",
+        "Release to Paste",
         NSMakeRect(120, 238, 1500, 260),
-        208,
+        144,
         color(0.98, 0.98, 1.0),
         bold=True,
         tracking=-6.0,
     )
 
-    # 强调竖条
+    # Emphasis on vertical bars
     color(*ACCENT).set()
     NSBezierPath.bezierPathWithRoundedRect_xRadius_yRadius_(
         NSMakeRect(88, 268, 12, 258), 6, 6
     ).fill()
 
-    # 底部说明
+    # Bottom description
     draw_text(
-        "完全离线  ·  开源  ·  中英混说不切输入法",
+        "Completely offline  ·  Open source  ·  Mixed Chinese and English input method",
         NSMakeRect(132, 150, 1200, 50),
         34,
         color(0.72, 0.75, 0.79),
@@ -132,10 +132,10 @@ def draw() -> None:
         tracking=1.0,
     )
 
-    # 右下角波形
+    # Lower right corner waveform
     draw_waveform(1516, 184, unit=20, gap=13)
     draw_text(
-        "本地识别",
+        "Local identification",
         NSMakeRect(1508, 136, 260, 40),
         24,
         color(0.46, 0.50, 0.55),
@@ -146,11 +146,11 @@ def draw() -> None:
     NSGraphicsContext.restoreGraphicsState()
     data = rep.representationUsingType_properties_(NSPNGFileType, {})
     if not data.writeToFile_atomically_(str(OUT), True):
-        raise SystemExit(f"无法写入 {OUT}")
+        raise SystemExit(f"Unable to write {OUT}")
 
 
 if __name__ == "__main__":
     if sys.platform != "darwin":
-        raise SystemExit("这个脚本只能在 macOS 上运行")
+        raise SystemExit("This script can only be used in macOS run on")
     draw()
     print("wrote", OUT)

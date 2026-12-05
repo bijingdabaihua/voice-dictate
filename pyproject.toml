@@ -1,6 +1,6 @@
 [project]
 name = "dictate"
-version = "0.1.0"
+version = "0.1.1"
 description = "Press-and-hold local dictation for macOS, powered by Qwen3-ASR + MLX"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -26,5 +26,5 @@ exclude = [".venv", "build", "dist", "models", "logs"]
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I", "UP", "B", "SIM", "RUF"]
-# 项目文档和注释使用中文全角标点，不按英文歧义字符提示。
+# Project documents and comments use Chinese full-width punctuation, and do not prompt English ambiguous characters.
 ignore = ["RUF001", "RUF002", "RUF003"]

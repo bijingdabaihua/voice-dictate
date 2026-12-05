@@ -1,4 +1,4 @@
-"""不依赖麦克风、模型和 GUI 的核心逻辑测试。"""
+"""Core tests that run without a microphone, speech model, or GUI."""
 
 from __future__ import annotations
 
@@ -41,7 +41,7 @@ def test_strip_context_echo_keeps_unrelated_text():
 
 
 def test_key_name():
-    assert dictate.key_name(58) == "左 Option"
+    assert dictate.key_name(58) == "Left Option"
     assert dictate.key_name(9999) == "keycode 9999"
 
 

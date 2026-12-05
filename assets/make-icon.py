@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""生成 Dictate 的单色 App 图标（assets/AppIcon.icns）。
+"""generate Dictate of monochrome App icon (assets/AppIcon.icns）。
 
-只依赖 macOS 自带的 PyObjC / sips / iconutil：
+only depends on macOS Comes with it PyObjC / sips / iconutil：
 
     .venv/bin/python assets/make-icon.py
 """
@@ -39,7 +39,7 @@ def draw() -> None:
         NSGraphicsContext.graphicsContextWithBitmapImageRep_(rep)
     )
 
-    # 圆角底板：macOS 图标网格留出约 10% 边距。
+    # Rounded bottom plate:macOS The icon grid leaves approx. 10% Margin.
     inset = 100
     board = NSMakeRect(inset, inset, size - 2 * inset, size - 2 * inset)
     NSColor.colorWithCalibratedWhite_alpha_(0.04, 1.0).set()
@@ -47,12 +47,12 @@ def draw() -> None:
 
     NSColor.whiteColor().set()
 
-    # 麦克风胶囊
+    # Microphone capsule
     NSBezierPath.bezierPathWithRoundedRect_xRadius_yRadius_(
         NSMakeRect(422, 400, 180, 320), 90, 90
     ).fill()
 
-    # 下方的拾音弧
+    # The pickup arc below
     arc = NSBezierPath.bezierPath()
     arc.setLineWidth_(44)
     arc.setLineCapStyle_(NSLineCapStyleRound)
@@ -61,7 +61,7 @@ def draw() -> None:
     )
     arc.stroke()
 
-    # 支架与底座
+    # Brackets and bases
     NSBezierPath.bezierPathWithRoundedRect_xRadius_yRadius_(
         NSMakeRect(490, 320, 44, 84), 22, 22
     ).fill()
@@ -73,7 +73,7 @@ def draw() -> None:
 
     data = rep.representationUsingType_properties_(NSPNGFileType, {})
     if not data.writeToFile_atomically_(str(MASTER), True):
-        raise SystemExit(f"无法写入 {MASTER}")
+        raise SystemExit(f"Unable to write {MASTER}")
 
 
 def build_icns() -> None:
@@ -102,7 +102,7 @@ def build_icns() -> None:
 
 if __name__ == "__main__":
     if sys.platform != "darwin":
-        raise SystemExit("这个脚本只能在 macOS 上运行")
+        raise SystemExit("This script can only be used in macOS run on")
     draw()
     build_icns()
     print("wrote", ROOT / "AppIcon.icns")

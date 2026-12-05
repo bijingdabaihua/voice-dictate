@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Qwen3-ASR 全局听写（菜单栏 App）
+"""Qwen3-ASR Global Dictation (menu bar App）
 
-按住热键说话，松开后自动识别并粘贴到当前光标处。
-默认热键：左 Option（Windows 键盘上的左 Alt）。
+Press and hold the hotkey to speak. When you release it, it will be automatically recognized and pasted to the current cursor.
+Default hotkey: Left Option（Windows Left on the keyboard Alt）。
 
-首次运行需要授权：
-  1. 麦克风
-  2. 辅助功能（模拟 Cmd+V）
-  3. 输入监控（监听全局热键）
-授权后如果热键没反应，退出重开一次即可。
+First run requires authorization:
+  1. Microphone
+  2. Auxiliary functions (simulation Cmd+V）
+  3. Input monitoring (monitoring of global hotkeys)
+If the hotkey does not respond after authorization, just exit and reopen it.
 """
 
 from __future__ import annotations
@@ -82,7 +82,7 @@ except Exception as exc:
     os_import_error = exc
 
 APP_NAME = "Dictate"
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 APP_SUPPORT = Path.home() / "Library" / "Application Support" / APP_NAME
 LOG_DIR = Path.home() / "Library" / "Logs" / APP_NAME
 MODELS_DIR = APP_SUPPORT / "models"
@@ -90,50 +90,50 @@ CONFIG_FILE = APP_SUPPORT / "config.json"
 HOTWORDS_FILE = APP_SUPPORT / "hotwords.txt"
 LOG_FILE = LOG_DIR / "dictate.log"
 
-# 旧版把配置放在项目目录里；首次启动时迁移，避免用户丢配置。
+# The old version puts the configuration in the project directory; migrates it when starting for the first time to avoid users losing configuration.
 LEGACY_ROOT = Path(__file__).resolve().parent
 SR = 16000
 
 DEFAULT_CONFIG = {
-    "hotkey_keycode": 58,  # 左 Option
-    "hotkey_name": "左 Option",
+    "hotkey_keycode": 58,  # Left Option
+    "hotkey_name": "Left Option",
     "auto_enter": False,
     "restore_clipboard": True,
     "mute_audio": True,
     "model": "Qwen3-ASR-0.6B",
-    "language": "Chinese",  # 强制输出中文，见 config_language()
+    "language": "Chinese",  # Force output Chinese, see config_language()
     "device": None,
     "max_record_seconds": 60,
-    "log_transcriptions": False,  # 默认不把识别正文写进日志
+    "log_transcriptions": False,  # By default, the recognition text is not written into the log.
     "first_run_completed": False,
 }
 
-DEFAULT_HOTWORDS = """# 每行一个热词 / 专有名词，会作为 context 传给 Qwen3-ASR。
+DEFAULT_HOTWORDS = """# One hot word per line / Proper noun, will be used as context pass to Qwen3-ASR。
 #
-# 注意：不是越多越好。只放「模型容易听错」的专有名词；
-# Python / API / GitHub 这类常见词模型本来就认识，加多了反而会干扰
-# 流式解码（实测长列表会让 debug 被识别成「开发」）。
+# Note: More is not better. Only use proper nouns that are “easy for models to mishear”;
+# Python / API / GitHub This type of common word model is already known, but adding too many will interfere with the
+# Streaming decoding (the measured long list will make debug is identified as ”development”).
 Claude Code
 MCP
 """
 
-# language 设为这些值时交给模型自动判断。
+# language When set to these values, let the model automatically judge.
 LANGUAGE_AUTO = {"", "auto", "none", "null", "detect"}
 
-# 修饰键 keycode -> (名称, 设备相关 flag)
+# Modifier keys keycode -> (Name, Device related flag)
 MODIFIER_KEYS = {
-    54: ("右 Command", 0x00000010),
-    55: ("左 Command", 0x00000008),
-    56: ("左 Shift", 0x00000002),
-    60: ("右 Shift", 0x00000004),
-    58: ("左 Option", 0x00000020),
-    61: ("右 Option", 0x00000040),
-    59: ("左 Control", 0x00000001),
-    62: ("右 Control", 0x00002000),
+    54: ("Right Command", 0x00000010),
+    55: ("Left Command", 0x00000008),
+    56: ("Left Shift", 0x00000002),
+    60: ("Right Shift", 0x00000004),
+    58: ("Left Option", 0x00000020),
+    61: ("Right Option", 0x00000040),
+    59: ("Left Control", 0x00000001),
+    62: ("Right Control", 0x00002000),
     63: ("Fn", 0x00800000),
 }
 
-# 设备相关位不存在时的兜底：同一修饰键的通用 flag
+# The bottom line when the device-related bit does not exist: the same modifier key is common flag
 GENERIC_MODIFIER_MASKS = {
     54: 0x00100000, 55: 0x00100000,  # Command
     56: 0x00020000, 60: 0x00020000,  # Shift
@@ -170,7 +170,7 @@ def ensure_app_dirs() -> None:
 
 
 def legacy_candidates(name: str) -> list[Path]:
-    """旧版文件可能在工作目录或脚本目录（仓库根/旧 App 资源目录）。"""
+    """Older files may be in the working directory or script directory (repository root/old App resource directory)."""
     return [
         Path.cwd() / name,
         LEGACY_ROOT / name,
@@ -179,7 +179,7 @@ def legacy_candidates(name: str) -> list[Path]:
 
 
 def migrate_legacy_files() -> None:
-    """把仓库里的 dictation.json / hotwords.txt 迁移到 Application Support。"""
+    """Put the items in the warehouse dictation.json / hotwords.txt Migrate to Application Support。"""
     ensure_app_dirs()
     if not CONFIG_FILE.exists():
         for candidate in legacy_candidates("dictation.json"):
@@ -190,8 +190,8 @@ def migrate_legacy_files() -> None:
                     old.setdefault("first_run_completed", True)
                     save_config(old)
                 except Exception:
-                    logging.exception("迁移旧配置时补全字段失败")
-                logging.info("已迁移旧配置：%s -> %s", candidate, CONFIG_FILE)
+                    logging.exception("Field completion failed when migrating old configuration")
+                logging.info("Old configuration migrated:%s -> %s", candidate, CONFIG_FILE)
                 break
         else:
             save_config(dict(DEFAULT_CONFIG))
@@ -205,10 +205,10 @@ def migrate_legacy_files() -> None:
 
 
 def resolve_model_path(value: str) -> Path:
-    """把配置里的模型值解析成实际目录。
+    """Parse the model values in the configuration into actual directories.
 
-    兼容旧配置的 "models/Qwen3-ASR-0.6B"，也优先使用 Application Support
-    里新下载的模型，最后才回退到仓库里的 models/。
+    Compatible with old configurations "models/Qwen3-ASR-0.6B", also preferred Application Support
+    The newly downloaded model is finally returned to the warehouse. models/。
     """
     raw = Path(os.path.expanduser(str(value)))
     if raw.is_absolute():
@@ -245,7 +245,7 @@ def model_endpoint() -> str:
 
 
 def _retry_download(fn, label: str, attempts: int = 3):
-    """镜像偶尔返回 429/5xx；等待后重试，尊重 Retry-After。"""
+    """Mirror returns occasionally 429/5xx; Wait and try again, respect Retry-After。"""
     for attempt in range(attempts):
         try:
             return fn()
@@ -258,7 +258,7 @@ def _retry_download(fn, label: str, attempts: int = 3):
                 with contextlib.suppress(TypeError, ValueError):
                     wait = max(wait, min(60, int(response.headers.get("Retry-After", 0))))
             logging.warning(
-                "%s失败（%s），%d 秒后重试（%d/%d）",
+                "%s failed(%s），%d Retry after seconds (%d/%d）",
                 label,
                 exc,
                 wait,
@@ -269,21 +269,21 @@ def _retry_download(fn, label: str, attempts: int = 3):
 
 
 def download_model(dest: Path, progress=None) -> None:
-    """下载 Qwen3-ASR 到 dest，progress(done, total, filename) 在下载线程里调用。"""
+    """Download Qwen3-ASR to dest，progress(done, total, filename) Called in the download thread."""
     from huggingface_hub import HfApi, hf_hub_download
     from tqdm.auto import tqdm
 
     endpoint = model_endpoint()
-    logging.info("下载模型 %s -> %s（endpoint=%s）", MODEL_REPO, dest, endpoint)
+    logging.info("Download model %s -> %s（endpoint=%s）", MODEL_REPO, dest, endpoint)
     api = HfApi(endpoint=endpoint)
     info = _retry_download(
         lambda: api.model_info(MODEL_REPO, files_metadata=True),
-        "获取模型信息",
+        "Get model information",
     )
     sizes = {s.rfilename: int(s.size or 0) for s in info.siblings}
     files = [name for name in MODEL_FILES if name in sizes]
     if "model.safetensors" not in files:
-        raise RuntimeError("模型仓库里没有找到 model.safetensors")
+        raise RuntimeError("Not found in the model warehouse model.safetensors")
     total = sum(sizes[name] for name in files)
     dest.mkdir(parents=True, exist_ok=True)
     done = 0
@@ -298,7 +298,7 @@ def download_model(dest: Path, progress=None) -> None:
                     try:
                         progress(min(base + (inner.n or 0), total), total, name)
                     except Exception:
-                        logging.exception("更新下载进度失败")
+                        logging.exception("Failed to update download progress")
                 return out
 
         _retry_download(
@@ -309,15 +309,15 @@ def download_model(dest: Path, progress=None) -> None:
                 endpoint=endpoint,
                 tqdm_class=bar,
             ),
-            f"下载 {filename}",
+            f"Download {filename}",
         )
         done += sizes[filename]
         if progress:
             progress(min(done, total), total, filename)
 
     if not model_ready(dest):
-        raise RuntimeError("模型下载完成但校验失败")
-    logging.info("模型下载完成：%s", dest)
+        raise RuntimeError("Model download completed but verification failed")
+    logging.info("Model download completed:%s", dest)
 
 
 def setup_logging() -> None:
@@ -340,7 +340,7 @@ def load_config() -> dict:
         try:
             cfg.update(json.loads(CONFIG_FILE.read_text(encoding="utf-8")))
         except Exception as exc:
-            logging.warning("读取配置失败，使用默认值：%s", exc)
+            logging.warning("Failed to read configuration, using default values:%s", exc)
     return cfg
 
 
@@ -354,11 +354,11 @@ def save_config(cfg: dict) -> None:
 
 
 def config_language(cfg: dict) -> str | None:
-    """读取输出语言；None 表示让模型自动判断。
+    """Read output language;None means letting the model make automatic judgments.
 
-    Qwen3-ASR 按语言标签决定输出语言：自动判断时，一段中文只要被误判成
-    英文，模型就会输出英文译文（流式字幕尤其容易，因为每个窗口都会重新
-    判断）。中文听写默认强制 Chinese，避免整段变成英文。
+    Qwen3-ASR Determine the output language according to the language tag: during automatic judgment, a Chinese segment will be misjudged as
+    English, the model will output an English translation (streaming subtitles is especially easy because each window re-
+    Judgment). Chinese dictation is forced by default Chinese, to prevent the entire paragraph from becoming English.
     """
     value = cfg.get("language", DEFAULT_CONFIG["language"])
     if value is None:
@@ -368,7 +368,7 @@ def config_language(cfg: dict) -> str | None:
 
 
 def load_context(extra: str = "") -> str:
-    """热词来自 hotwords.txt，按空格拼接（Qwen3-ASR 的 context 格式）。"""
+    """Hot words come from hotwords.txt, press space to splice (Qwen3-ASR of context format)."""
     terms: list[str] = []
     if HOTWORDS_FILE.exists():
         for line in HOTWORDS_FILE.read_text(encoding="utf-8").splitlines():
@@ -381,7 +381,7 @@ def load_context(extra: str = "") -> str:
 
 
 def strip_context_echo(text: str, context: str) -> str:
-    """流式解码的第一块偶尔会把 context 原样吐出来，这里去掉。"""
+    """The first block of streaming decoding will occasionally context Spit it out as is and remove it here."""
     text = (text or "").strip()
     context = (context or "").strip()
     if not text or not context:
@@ -394,7 +394,7 @@ def strip_context_echo(text: str, context: str) -> str:
 
 
 def to_simplified(text: str) -> str:
-    """模型偶尔会输出繁体（流式解码更常见），统一转成简体。"""
+    """The model occasionally outputs Traditional Chinese (streaming decoding is more common) and uniformly converts it into Simplified Chinese."""
     if not text:
         return text
     try:
@@ -412,7 +412,7 @@ def key_name(keycode: int) -> str:
 
 
 def input_monitoring_status() -> str:
-    """查询「输入监控」权限（不弹窗）。0=已授权，1=被拒绝，2=未决定。"""
+    """Query the ”input monitoring” permission (no pop-up window).0=Authorized,1=rejected,2=Undecided."""
     try:
         import ctypes
 
@@ -420,13 +420,13 @@ def input_monitoring_status() -> str:
         iokit.IOHIDCheckAccess.argtypes = [ctypes.c_uint32]
         iokit.IOHIDCheckAccess.restype = ctypes.c_uint32
         access = iokit.IOHIDCheckAccess(1)  # kIOHIDRequestTypeListenEvent
-        return {0: "已授权", 1: "被拒绝", 2: "未决定"}.get(access, f"未知({access})")
+        return {0: "Authorized", 1: "Denied", 2: "Not determined"}.get(access, f"Unknown({access})")
     except Exception as exc:
-        return f"检查失败：{exc}"
+        return f"Check failed:{exc}"
 
 
 def request_input_monitoring() -> None:
-    """触发系统的「输入监控」授权弹窗（该权限不会自动弹）。"""
+    """Trigger the system’s ”Input Monitoring” authorization pop-up window (this permission will not pop up automatically)."""
     try:
         import ctypes
 
@@ -435,23 +435,23 @@ def request_input_monitoring() -> None:
         iokit.IOHIDRequestAccess.restype = ctypes.c_bool
         iokit.IOHIDRequestAccess(1)  # kIOHIDRequestTypeListenEvent
     except Exception:
-        logging.exception("请求输入监控权限失败")
+        logging.exception("Failed to request input monitoring permissions")
 
 
 def microphone_status() -> str:
-    """查询麦克风权限（AVFoundation）。"""
+    """Query microphone permissions (AVFoundation）。"""
     try:
         from AVFoundation import AVCaptureDevice, AVMediaTypeAudio
 
         status = AVCaptureDevice.authorizationStatusForMediaType_(AVMediaTypeAudio)
         return {
-            0: "未决定",
-            1: "受限",
-            2: "已拒绝",
-            3: "已授权",
-        }.get(status, f"未知({status})")
+            0: "Not determined",
+            1: "Restricted",
+            2: "Rejected",
+            3: "Authorized",
+        }.get(status, f"Unknown({status})")
     except Exception:
-        return "未知"
+        return "Unknown"
 
 
 def request_microphone() -> None:
@@ -462,25 +462,25 @@ def request_microphone() -> None:
             AVMediaTypeAudio, lambda _granted: None
         )
     except Exception:
-        logging.exception("请求麦克风权限失败")
+        logging.exception("Requesting microphone permission failed")
 
 
 NO_MIC_MESSAGE = (
-    "未检测到麦克风。请连接耳机或 USB 麦克风，在「系统设置 → 声音 → 输入」"
-    "确认设备出现后重试。"
+    "No microphone detected. Please connect headphones or USB Microphone, in ”System Settings → Sound → Enter”"
+    "Confirm that the device appears and try again."
 )
 
 
 class MicrophoneUnavailable(RuntimeError):
-    """系统当前没有可用的音频输入设备。"""
+    """The system currently has no available audio input devices."""
 
 
 def pick_input_device(devices, default_input=None, preferred=None):
-    """从设备列表里选一个输入设备，返回 (index, info)；没有则 (None, None)。
+    """Select an input device from the device list and return (index, info); if not (None, None)。
 
-    优先用配置里指定的设备；找不到就退回系统默认输入；再不行用第一个有
-    输入通道的设备。系统默认输入可能是 -1，直接传给 PortAudio 会报
-    「Error querying device -1」，所以这里始终返回有效编号。
+    Give priority to the device specified in the configuration; if it cannot be found, return to the system default input; if it fails, use the first available one.
+    The device for the input channel. The system default input may be -1, passed directly to PortAudio Report
+    「Error querying device -1”, so a valid number is always returned here.
     """
     inputs = [
         (index, info)
@@ -501,7 +501,7 @@ def pick_input_device(devices, default_input=None, preferred=None):
 
 
 def open_privacy_settings(pane: str) -> None:
-    """打开系统设置的隐私面板。pane: Microphone / Accessibility / ListenEvent。"""
+    """Open the privacy panel of the system settings.pane: Microphone / Accessibility / ListenEvent。"""
     subprocess.Popen(
         [
             "open",
@@ -511,17 +511,17 @@ def open_privacy_settings(pane: str) -> None:
 
 
 def ui_thread(fn) -> None:
-    """把 UI 更新丢回主线程。
+    """Bundle UI Updates are thrown back to the main thread.
 
-    Python 异常若从 block 里逃出去，PyObjC 会把它转成 ObjC 异常导致整个
-    App abort（崩溃报告里就是这种）。这里统一兜住并记日志。
+    Python Abnormal Ruocong block ,PyObjC will convert it to ObjC Exception causes the entire
+    App abort(This is what happens in crash reports). Save and keep a log here.
     """
 
     def wrapped():
         try:
             fn()
         except Exception:
-            logging.exception("UI 回调执行失败")
+            logging.exception("UI Callback execution failed")
 
     NSOperationQueue.mainQueue().addOperationWithBlock_(wrapped)
 
@@ -532,14 +532,14 @@ def play_sound(name: str) -> None:
 
 
 # ---------------------------------------------------------------------------
-# 系统输出静音
+# System output mute
 # ---------------------------------------------------------------------------
 
 class AudioSilencer:
-    """录音时静音默认输出设备，结束后恢复成原来的状态。
+    """The default output device is muted during recording and restored to its original state after completion.
 
-    用 CoreAudio 公共 API，不依赖具体播放器：汽水、网易云、Chrome、视频
-    都能一并静音。音乐只是听不见，并不会暂停。
+    Use CoreAudio public API, does not rely on specific players: soda, NetEase Cloud,Chrome, video
+    can be muted together. The music is just inaudible and does not pause.
     """
 
     _SYS = 1
@@ -584,7 +584,7 @@ class AudioSilencer:
             ca.AudioObjectSetPropertyData.restype = ctypes.c_int32
             self._ca = ca
         except Exception:
-            logging.exception("加载 CoreAudio 失败，静音功能不可用")
+            logging.exception("Load CoreAudio Failed, mute function is not available")
 
     def _addr(self, selector: int, scope: int) -> AudioSilencer._Addr:
         return self._Addr(selector, scope, 0)
@@ -619,7 +619,7 @@ class AudioSilencer:
         return status == 0
 
     def mute(self) -> bool:
-        """静音默认输出设备；已静音则什么都不做。"""
+        """Mute the default output device; mute does nothing."""
         if self._ca is None:
             return False
         with self._lock:
@@ -627,18 +627,18 @@ class AudioSilencer:
                 return False
             device = self._default_device()
             if device is None:
-                logging.warning("取不到默认输出设备，无法静音")
+                logging.warning("Unable to obtain default output device and cannot mute sound")
                 return False
             previous = self._get_mute(device)
             if previous is None or not self._set_mute(device, True):
-                logging.warning("默认输出设备不支持静音")
+                logging.warning("The default output device does not support mute")
                 return False
             self._device = device
             self._was_muted = bool(previous)
             return True
 
     def restore(self) -> bool:
-        """把设备恢复到录音前的静音状态。"""
+        """Restore the device to the silent state before recording."""
         if self._ca is None:
             return False
         with self._lock:
@@ -650,11 +650,11 @@ class AudioSilencer:
 
 
 # ---------------------------------------------------------------------------
-# 悬浮字幕窗
+# Floating subtitle window
 # ---------------------------------------------------------------------------
 
 class HUDWindow(NSPanel):
-    """不抢焦点的浮窗。"""
+    """A floating window that does not steal the focus."""
 
     def canBecomeKeyWindow(self):
         return False
@@ -664,7 +664,7 @@ class HUDWindow(NSPanel):
 
 
 def active_screen():
-    """鼠标所在屏幕；多显示器时 HUD 跟着当前屏幕走。"""
+    """The screen where the mouse is located; when there are multiple monitors HUD Follow the current screen."""
     screen = NSScreen.mainScreen()
     try:
         point = NSEvent.mouseLocation()
@@ -676,7 +676,7 @@ def active_screen():
             ):
                 return candidate
     except Exception:
-        logging.debug("获取当前屏幕失败", exc_info=True)
+        logging.debug("Failed to obtain current screen", exc_info=True)
     return screen
 
 
@@ -686,7 +686,7 @@ class HUD:
     LINE_HEIGHT = 23
     MAX_LINES = 6
     MAX_CHARS = 200
-    BASE_HEIGHT = 79  # 一行文字时的窗口高度
+    BASE_HEIGHT = 79  # Window height for one line of text
 
     def __init__(self):
         self.panel = None
@@ -786,7 +786,7 @@ class HUD:
         if int(self.panel.frame().size.height) == height:
             return
         frame = self.panel.frame()
-        # 保持底边不变，让窗口向上变高
+        # Keep the bottom edge unchanged and let the window become taller upwards
         self.panel.setFrame_display_(
             NSMakeRect(frame.origin.x, frame.origin.y, self.WIDTH, height), True
         )
@@ -796,7 +796,7 @@ class HUD:
         )
         self.label.setFrame_(NSMakeRect(24, 16, self.WIDTH - 48, height - 56))
 
-    def show(self, status: str = "● 正在听…", text: str = "") -> None:
+    def show(self, status: str = "● Listening...", text: str = "") -> None:
         if self.panel is None:
             self._build()
         self.status_label.setStringValue_(status)
@@ -811,7 +811,7 @@ class HUD:
 
     def set_text(self, text: str) -> None:
         if self.panel is None:
-            self.show("● 正在听…", text)
+            self.show("● Listening...", text)
         else:
             self._layout(text)
 
@@ -821,7 +821,7 @@ class HUD:
 
 
 # ---------------------------------------------------------------------------
-# 录音
+# Recording
 # ---------------------------------------------------------------------------
 
 class Recorder:
@@ -831,7 +831,7 @@ class Recorder:
         self.chunks: list[np.ndarray] = []
         self.lock = threading.Lock()
         self.started_at = 0.0
-        self.on_block = None  # 每收到一块音频时调用（在音频线程里）
+        self.on_block = None  # Called every time a piece of audio is received (in the audio thread)
 
     def start(self) -> None:
         import sounddevice as sd
@@ -842,7 +842,7 @@ class Recorder:
 
         def callback(indata, frames, time_info, status):
             if status:
-                logging.warning("音频状态：%s", status)
+                logging.warning("Audio status:%s", status)
             block = indata[:, 0].copy()
             with self.lock:
                 self.chunks.append(block)
@@ -850,17 +850,17 @@ class Recorder:
                 try:
                     self.on_block(block)
                 except Exception:
-                    logging.exception("处理音频块失败")
+                    logging.exception("Failed to process audio block")
 
         self.stream = self._open_stream(sd, callback)
         self.stream.start()
 
     def _choose_input(self, sd):
-        """重新查询设备列表，选一个当前可用的输入设备。"""
+        """Query the device list again and select a currently available input device."""
         try:
             devices = sd.query_devices()
         except Exception as exc:
-            logging.warning("查询音频设备失败：%s", exc)
+            logging.warning("Failed to query audio device:%s", exc)
             return None, None
         try:
             default_input = sd.default.device[0]
@@ -868,28 +868,28 @@ class Recorder:
             default_input = None
         index, info = pick_input_device(devices, default_input, self.device)
         if index is None:
-            logging.warning("系统当前没有可用的输入设备")
+            logging.warning("The system currently has no available input devices.")
             return None, None
         if self.device is not None and index != self.device:
-            logging.warning("配置的输入设备 %s 不可用，改用设备 %s", self.device, index)
+            logging.warning("Configured input devices %s Not available, use device instead %s", self.device, index)
         return index, info
 
     def _open_stream(self, sd, callback):
-        """打开输入流；设备失效时自动重连，连不上时给出明确提示。
+        """Open the input stream; automatically reconnect when the device fails, and give a clear prompt when it fails to connect.
 
-        macOS 睡眠唤醒或音频设备热插拔后，PortAudio 的设备列表可能已经
-        失效，表现为 -9986（paInternalError）。先直接重试一次，再重新
-        初始化 PortAudio。如果重初始化后系统里一个输入设备都没有，说明
-        是麦克风没连上，继续重试没有意义，直接报「未检测到麦克风」。
+        macOS After waking up from sleep or hot-plugging the audio device, The device list for PortAudio may already
+        failure, manifested as -9986（paInternalError). Just try again first and then try again
+        Initialization PortAudio. If there is no input device in the system after reinitialization, it means
+        The microphone is not connected. There is no point in trying again. ”Microphone not detected” is reported directly.
         """
         index, info = self._choose_input(sd)
         if index is None:
             raise MicrophoneUnavailable(NO_MIC_MESSAGE)
         logging.info(
-            "使用麦克风：%s（设备 %d，默认采样率 %s）",
-            info.get("name", "未知"),
+            "Using the microphone:%s(Device %d, default sampling rate %s）",
+            info.get("name", "Unknown"),
             index,
-            info.get("default_samplerate", "未知"),
+            info.get("default_samplerate", "Unknown"),
         )
 
         last_error = None
@@ -905,24 +905,24 @@ class Recorder:
                 )
             except sd.PortAudioError as exc:
                 last_error = exc
-                logging.warning("打开麦克风失败（第 %d 次）：%s", attempt + 1, exc)
+                logging.warning("Failed to open microphone (No. %d times):%s", attempt + 1, exc)
                 if attempt == 0:
-                    # 先只重查设备，不做全局重初始化：热插拔后设备编号可能变了
+                    # First, only recheck the device without global re-initialization: the device number may have changed after hot swapping.
                     index, info = self._choose_input(sd)
                     if index is None:
                         raise MicrophoneUnavailable(NO_MIC_MESSAGE) from exc
-                    logging.info("重试使用麦克风：%s（设备 %d）", info.get("name"), index)
+                    logging.info("Try using the microphone again:%s(Device %d）", info.get("name"), index)
                 elif attempt == 1:
                     try:
                         sd._terminate()
                         sd._initialize()
-                        logging.info("已重新初始化音频系统，正在重试")
+                        logging.info("Audio system reinitialized, trying again")
                     except Exception:
-                        logging.exception("重新初始化音频系统失败")
+                        logging.exception("Failed to reinitialize audio system")
                     index, info = self._choose_input(sd)
                     if index is None:
                         raise MicrophoneUnavailable(NO_MIC_MESSAGE) from exc
-                    logging.info("重试使用麦克风：%s（设备 %d）", info.get("name"), index)
+                    logging.info("Try using the microphone again:%s(Device %d）", info.get("name"), index)
         raise last_error  # type: ignore[misc]
 
     def stop(self) -> np.ndarray:
@@ -933,7 +933,7 @@ class Recorder:
                 stream.stop()
                 stream.close()
             except Exception as exc:
-                logging.warning("关闭音频流失败：%s", exc)
+                logging.warning("Failed to close audio stream:%s", exc)
         with self.lock:
             chunks = list(self.chunks)
             self.chunks = []
@@ -946,11 +946,11 @@ class Recorder:
 
 
 # ---------------------------------------------------------------------------
-# 全局热键
+# Global hotkeys
 # ---------------------------------------------------------------------------
 
 class HotkeyTap:
-    """用 CGEventTap 监听全局热键；同时负责按键学习。"""
+    """Use CGEventTap Monitor global hot keys; also responsible for key learning."""
 
     def __init__(self, on_press, on_release, on_cancel, on_bind):
         self.on_press = on_press
@@ -969,7 +969,7 @@ class HotkeyTap:
         threading.Thread(target=self._watch, daemon=True).start()
 
     def _watch(self) -> None:
-        """系统在安全输入（密码框/授权弹窗）时会停用 tap，之后不会自动恢复。"""
+        """The system enters the security code (password box/authorization pop-up window) will be disabled tap, it will not automatically recover afterwards."""
         reported = False
         while True:
             time.sleep(2.0)
@@ -978,11 +978,11 @@ class HotkeyTap:
                 continue
             if Quartz.CGEventTapIsEnabled(tap):
                 if reported:
-                    logging.info("事件监听已恢复")
+                    logging.info("Event listening has been restored")
                     reported = False
                 continue
             if not reported:
-                logging.warning("事件监听处于停用状态，尝试重新启用")
+                logging.warning("Event listening is disabled, try to enable it again")
                 reported = True
             Quartz.CGEventTapEnable(tap, True)
 
@@ -997,8 +997,8 @@ class HotkeyTap:
         mask = MODIFIER_KEYS.get(keycode, (None, 0))[1]
         if flags & mask:
             return True
-        # 个别键盘/系统不会在 flags 里给设备相关位（低 16 位），
-        # 此时退回通用修饰键位，否则修饰键永远判不出按下。
+        # Individual keyboard/The system will not be in flags gives the device related bit (low 16 bit),
+        # At this time, return to the general modifier key position, otherwise the modifier key will never be judged to be pressed.
         generic = GENERIC_MODIFIER_MASKS.get(keycode)
         if generic and not (flags & 0xFFFF):
             return bool(flags & generic)
@@ -1039,7 +1039,7 @@ class HotkeyTap:
                 self.on_release()
             return
 
-        # 非修饰键：keyDown/keyUp 就是按住/松开
+        # Non-modifying keys:keyDown/keyUp Just press and hold/Release
         if keycode != self.keycode:
             return
         if event_type == Quartz.kCGEventKeyDown and not self.down:
@@ -1066,8 +1066,8 @@ class HotkeyTap:
             )
             if tap is None:
                 logging.error(
-                    "创建全局热键监听失败：请在「系统设置 → 隐私与安全性」里给本程序"
-                    "打开「辅助功能」和「输入监控」权限"
+                    "Failed to create global hotkey monitoring: Please go to ”System Settings” → Privacy and Security” to this program"
+                    "Turn on ”Accessibility” and ”Input Monitoring” permissions"
                 )
                 time.sleep(5)
                 continue
@@ -1077,7 +1077,7 @@ class HotkeyTap:
                 Quartz.CFRunLoopGetCurrent(), source, Quartz.kCFRunLoopCommonModes
             )
             Quartz.CGEventTapEnable(tap, True)
-            logging.info("全局热键监听已启动（keycode=%s）", self.keycode)
+            logging.info("Global hotkey listening is enabled (keycode=%s）", self.keycode)
             Quartz.CFRunLoopRun()
 
     def _callback(self, proxy, event_type, event, refcon):
@@ -1085,19 +1085,19 @@ class HotkeyTap:
             Quartz.kCGEventTapDisabledByTimeout,
             Quartz.kCGEventTapDisabledByUserInput,
         ):
-            logging.warning("事件监听被系统暂停（type=%s），重新启用", event_type)
+            logging.warning("Event listening is suspended by the system (type=%s), re-enable", event_type)
             if self.tap is not None:
                 Quartz.CGEventTapEnable(self.tap, True)
             return event
         try:
             self._handle(event_type, event)
         except Exception:
-            logging.exception("处理键盘事件失败")
+            logging.exception("Failed to handle keyboard events")
         return event
 
 
 # ---------------------------------------------------------------------------
-# 剪贴板 / 模拟按键
+# Clipboard / Simulate keys
 # ---------------------------------------------------------------------------
 
 def snapshot_pasteboard(pb):
@@ -1146,9 +1146,9 @@ def post_key(keycode: int, command: bool = False) -> None:
 def paste_text(text: str, restore: bool, auto_enter: bool) -> bool:
     trusted = AXIsProcessTrusted()
     if not trusted:
-        # 仍尝试发送 Cmd+V：某些情况下权限由父进程继承。
-        # 但保留剪贴板内容，方便用户手动粘贴。
-        logging.warning("辅助功能权限未授权，尝试发送 Cmd+V，并保留剪贴板内容")
+        # Still trying to send Cmd+V: In some cases permissions are inherited by the parent process.
+        # But the clipboard content is retained to facilitate manual pasting by the user.
+        logging.warning("Accessibility permission is not authorized, trying to send Cmd+V and retain the clipboard contents")
 
     pb = NSPasteboard.generalPasteboard()
     saved = snapshot_pasteboard(pb) if (restore and trusted) else []
@@ -1166,17 +1166,17 @@ def paste_text(text: str, restore: bool, auto_enter: bool) -> bool:
         if pb.changeCount() == expected_change:
             restore_pasteboard(pb, saved)
         else:
-            # 这 0.45 秒里用户自己复制了新内容，别再把它覆盖掉。
-            logging.info("剪贴板已被其他程序修改，保留新内容")
+            # This 0.45 Seconds when the user has copied new content themselves, do not overwrite it.
+            logging.info("Clipboard has been modified by another program, retain new content")
     return trusted
 
 
 # ---------------------------------------------------------------------------
-# 首次运行 / 设置向导
+# First run / Setup Wizard
 # ---------------------------------------------------------------------------
 
 class SetupWindow(NSObject):
-    """一个极简的设置窗口：模型下载 + 三项权限状态。"""
+    """A minimalist setting window: model download + Three permission statuses."""
 
     def initWithApp_(self, app):
         self = objc.super(SetupWindow, self).init()
@@ -1232,7 +1232,7 @@ class SetupWindow(NSObject):
             NSBackingStoreBuffered,
             False,
         )
-        panel.setTitle_("Dictate 设置与权限")
+        panel.setTitle_("Dictate Settings and Permissions")
         panel.setReleasedWhenClosed_(False)
         panel.center()
 
@@ -1240,12 +1240,12 @@ class SetupWindow(NSObject):
         panel.setContentView_(content)
 
         content.addSubview_(
-            self._label("Dictate 设置", NSMakeRect(28, 424, 504, 30), 22, bold=True)
+            self._label("Dictate Settings", NSMakeRect(28, 424, 504, 30), 22, bold=True)
         )
         content.addSubview_(
             self._label(
-                "按住听写键说话，松开后文字就到光标处。听写键可在菜单栏重新绑定。"
-                "模型和三项系统权限都就绪后，点「完成」。",
+                "Hold the dictation key to speak, then release to paste. "
+                "Download the model and grant all three permissions before clicking Finish.",
                 NSMakeRect(28, 376, 504, 40),
                 13,
                 secondary=True,
@@ -1254,14 +1254,14 @@ class SetupWindow(NSObject):
         )
 
         content.addSubview_(
-            self._label("1. 语音模型", NSMakeRect(28, 340, 300, 18), 13, bold=True)
+            self._label("1. Speech model", NSMakeRect(28, 340, 300, 18), 13, bold=True)
         )
         model_status = self._label(
-            "检查中…", NSMakeRect(28, 312, 370, 18), 13, secondary=True
+            "Checking...", NSMakeRect(28, 312, 370, 18), 13, secondary=True
         )
         content.addSubview_(model_status)
         model_button = self._button(
-            "下载模型", NSMakeRect(408, 306, 120, 28), "downloadModel:"
+            "Download model", NSMakeRect(408, 306, 120, 28), "downloadModel:"
         )
         content.addSubview_(model_button)
 
@@ -1277,20 +1277,20 @@ class SetupWindow(NSObject):
         content.addSubview_(progress)
 
         content.addSubview_(
-            self._label("2. 系统权限", NSMakeRect(28, 254, 300, 18), 13, bold=True)
+            self._label("2. System permissions", NSMakeRect(28, 254, 300, 18), 13, bold=True)
         )
 
         rows = [
-            ("麦克风", "mic_status", "请求权限", "openMicrophone:", 220),
-            ("辅助功能", "acc_status", "打开设置", "openAccessibility:", 186),
-            ("输入监控", "mon_status", "打开设置", "openInputMonitoring:", 152),
+            ("Microphone", "mic_status", "Request permission", "openMicrophone:", 220),
+            ("Accessibility", "acc_status", "Open settings", "openAccessibility:", 186),
+            ("Input monitoring", "mon_status", "Open settings", "openInputMonitoring:", 152),
         ]
         for title, key, button_title, action, y in rows:
             content.addSubview_(
                 self._label(title, NSMakeRect(28, y + 3, 120, 18), 13)
             )
             status = self._label(
-                "检查中…", NSMakeRect(150, y + 3, 230, 18), 13, secondary=True
+                "Checking...", NSMakeRect(150, y + 3, 230, 18), 13, secondary=True
             )
             content.addSubview_(status)
             self.fields[key] = status
@@ -1300,8 +1300,8 @@ class SetupWindow(NSObject):
 
         content.addSubview_(
             self._label(
-                "授权后需要重启 Dictate 才会生效。辅助功能和输入监控是两个"
-                "独立列表，两个都要打开。",
+                "Restart Dictate after granting permissions if prompted. Enable both Accessibility and Input Monitoring."
+                "Independent lists, both must be opened.",
                 NSMakeRect(28, 104, 504, 34),
                 11,
                 secondary=True,
@@ -1310,15 +1310,15 @@ class SetupWindow(NSObject):
         )
 
         content.addSubview_(
-            self._button("稍后", NSMakeRect(28, 40, 80, 30), "later:")
+            self._button("Later", NSMakeRect(28, 40, 80, 30), "later:")
         )
         content.addSubview_(
-            self._button("重新检查", NSMakeRect(120, 40, 100, 30), "recheck:")
+            self._button("Recheck", NSMakeRect(120, 40, 100, 30), "recheck:")
         )
         content.addSubview_(
-            self._button("重启 App", NSMakeRect(300, 40, 100, 30), "restart:")
+            self._button("Restart App", NSMakeRect(300, 40, 100, 30), "restart:")
         )
-        finish = self._button("完成", NSMakeRect(420, 40, 110, 30), "finish:")
+        finish = self._button("Complete", NSMakeRect(420, 40, 110, 30), "finish:")
         finish.setEnabled_(False)
         content.addSubview_(finish)
 
@@ -1344,11 +1344,11 @@ class SetupWindow(NSObject):
     def refresh(self):
         model_ok = model_ready(self.model_path)
         mic = microphone_status()
-        acc = "已授权" if AXIsProcessTrusted() else "未授权"
+        acc = "Authorized" if AXIsProcessTrusted() else "Not authorized"
         mon = input_monitoring_status()
 
         self.fields["model_status"].setStringValue_(
-            "已就绪" if model_ok else "未下载（约 1.8GB）"
+            "Ready" if model_ok else "Not downloaded (approx. 1.8GB）"
         )
         self.fields["model_button"].setEnabled_(
             not model_ok and not self.downloading
@@ -1359,9 +1359,9 @@ class SetupWindow(NSObject):
 
         all_ok = (
             model_ok
-            and mic in ("已授权", "未知")
-            and acc == "已授权"
-            and mon == "已授权"
+            and mic in ("Authorized", "Unknown")
+            and acc == "Authorized"
+            and mon == "Authorized"
         )
         self.fields["finish_button"].setEnabled_(all_ok)
 
@@ -1371,7 +1371,7 @@ class SetupWindow(NSObject):
         timer.daemon = True
         timer.start()
 
-    # -- 模型 ---------------------------------------------------------------
+    # -- Model ---------------------------------------------------------------
     def downloadModel_(self, _sender):
         if self.downloading:
             return
@@ -1379,10 +1379,10 @@ class SetupWindow(NSObject):
             return
         self.downloading = True
         self.fields["model_button"].setEnabled_(False)
-        self.fields["model_button"].setTitle_("下载中…")
+        self.fields["model_button"].setTitle_("Downloading...")
         self.fields["progress"].setHidden_(False)
         self.fields["progress"].setDoubleValue_(0)
-        self.fields["model_status"].setStringValue_("准备下载…")
+        self.fields["model_status"].setStringValue_("Ready to download...")
         threading.Thread(target=self._download_worker, daemon=True).start()
 
     @objc.python_method
@@ -1401,7 +1401,7 @@ class SetupWindow(NSObject):
             def update():
                 self.fields["progress"].setDoubleValue_(percent)
                 self.fields["model_status"].setStringValue_(
-                    f"下载中 {done_mb:.0f} / {total_mb:.0f} MB  {filename}"
+                    f"Downloading {done_mb:.0f} / {total_mb:.0f} MB  {filename}"
                 )
 
             ui_thread(update)
@@ -1409,8 +1409,8 @@ class SetupWindow(NSObject):
         try:
             download_model(self.model_path, on_progress)
         except Exception as exc:
-            logging.exception("模型下载失败")
-            # 异常变量在 except 结束后会被删除，先绑定成普通局部变量再交给回调。
+            logging.exception("Model download failed")
+            # The exception variable is in except will be deleted after completion, first bound to ordinary local variables and then handed over to the callback.
             error = str(exc)
             ui_thread(lambda: self._download_done(error))
         else:
@@ -1419,18 +1419,18 @@ class SetupWindow(NSObject):
     @objc.python_method
     def _download_done(self, error):
         self.downloading = False
-        self.fields["model_button"].setTitle_("下载模型")
+        self.fields["model_button"].setTitle_("Download model")
         self.fields["progress"].setHidden_(True)
         if error is not None:
-            self.fields["model_status"].setStringValue_(f"下载失败：{error}")
+            self.fields["model_status"].setStringValue_(f"Download failed:{error}")
             self.fields["model_button"].setEnabled_(True)
             return
         self.refresh()
         self.app.reload_model()
 
-    # -- 权限 ---------------------------------------------------------------
+    # -- Permissions ---------------------------------------------------------------
     def openMicrophone_(self, _sender):
-        if microphone_status() in ("已拒绝", "受限"):
+        if microphone_status() in ("Rejected", "Restricted"):
             open_privacy_settings("Microphone")
         else:
             request_microphone()
@@ -1457,23 +1457,23 @@ class SetupWindow(NSObject):
     def finish_(self, _sender):
         self.refresh()
         if not self.fields["finish_button"].isEnabled():
-            rumps.alert("还有项目未完成", "请先完成模型下载和三项权限授权。")
+            rumps.alert("There are still projects to be completed", "Please complete the model download and three permission authorizations first.")
             return
         self.app.cfg["first_run_completed"] = True
         save_config(self.app.cfg)
         self.window.close()
         self.app.reload_model()
         if rumps.alert(
-            "设置完成",
-            "现在重启 Dictate 让权限生效吗？",
-            ok="重启",
-            cancel="稍后",
+            "Setup completed",
+            "Restart now Dictate Let permissions take effect?",
+            ok="Restart",
+            cancel="Later",
         ):
             self.app.restart()
 
 
 # ---------------------------------------------------------------------------
-# 菜单栏 App
+# Menu bar App
 # ---------------------------------------------------------------------------
 
 class DictateApp(rumps.App):
@@ -1504,20 +1504,20 @@ class DictateApp(rumps.App):
         self.model_path_str = ""
         self.setup_window = None
 
-        self.status_item = rumps.MenuItem("模型加载中…")
+        self.status_item = rumps.MenuItem("Model loading...")
         self.hotkey_item = rumps.MenuItem(
-            f"热键：{cfg.get('hotkey_name', key_name(cfg['hotkey_keycode']))}"
+            f"Hotkey:{key_name(cfg['hotkey_keycode'])}"
         )
         self.auto_enter_item = rumps.MenuItem(
-            "说完自动回车", callback=self.toggle_auto_enter
+            "Press Enter After Pasting", callback=self.toggle_auto_enter
         )
         self.auto_enter_item.state = 1 if cfg.get("auto_enter") else 0
         self.restore_item = rumps.MenuItem(
-            "粘贴后恢复剪贴板", callback=self.toggle_restore
+            "Restore clipboard after pasting", callback=self.toggle_restore
         )
         self.restore_item.state = 1 if cfg.get("restore_clipboard") else 0
         self.mute_item = rumps.MenuItem(
-            "听写时静音其他声音", callback=self.toggle_mute
+            "Mute other sounds during dictation", callback=self.toggle_mute
         )
         self.mute_item.state = 1 if cfg.get("mute_audio", True) else 0
 
@@ -1525,20 +1525,20 @@ class DictateApp(rumps.App):
             self.status_item,
             None,
             self.hotkey_item,
-            rumps.MenuItem("重新绑定热键…", callback=self.begin_rebind),
+            rumps.MenuItem("Rebind Hotkey…", callback=self.begin_rebind),
             None,
             self.auto_enter_item,
             self.restore_item,
             self.mute_item,
             None,
-            rumps.MenuItem("设置向导…", callback=self.open_setup),
-            rumps.MenuItem("检查权限…", callback=self.check_permissions),
-            rumps.MenuItem("重新连接麦克风", callback=self.reconnect_microphone),
-            rumps.MenuItem("编辑热词…", callback=self.edit_hotwords),
-            rumps.MenuItem("测试悬浮窗", callback=self.test_hud),
-            rumps.MenuItem("打开日志", callback=self.open_log),
-            rumps.MenuItem(f"关于 Dictate {VERSION}", callback=self.about),
-            rumps.MenuItem("退出", callback=self.quit),
+            rumps.MenuItem("Setup Wizard…", callback=self.open_setup),
+            rumps.MenuItem("Check Permissions…", callback=self.check_permissions),
+            rumps.MenuItem("Reconnect microphone", callback=self.reconnect_microphone),
+            rumps.MenuItem("Edit Hotwords…", callback=self.edit_hotwords),
+            rumps.MenuItem("Test floating window", callback=self.test_hud),
+            rumps.MenuItem("Open log", callback=self.open_log),
+            rumps.MenuItem(f"About Dictate {VERSION}", callback=self.about),
+            rumps.MenuItem("Exit", callback=self.quit),
         ]
 
         self.tap = HotkeyTap(
@@ -1549,7 +1549,7 @@ class DictateApp(rumps.App):
         )
         self.tap.keycode = int(cfg["hotkey_keycode"])
 
-    # -- 启动 ---------------------------------------------------------------
+    # -- Start ---------------------------------------------------------------
     def start(self) -> None:
         threading.Thread(target=self.load_model, daemon=True).start()
         self.tap.start()
@@ -1557,24 +1557,24 @@ class DictateApp(rumps.App):
         monitoring = input_monitoring_status()
         mic = microphone_status()
         logging.info(
-            "权限状态：麦克风=%s，辅助功能=%s，输入监控=%s",
+            "Permission Status: Microphone=%s, accessibility=%s, input monitoring=%s",
             mic,
-            "已授权" if trusted else "未授权",
+            "Authorized" if trusted else "Not authorized",
             monitoring,
         )
         permissions_ok = (
-            mic in ("已授权", "未知") and trusted and monitoring == "已授权"
+            mic in ("Authorized", "Unknown") and trusted and monitoring == "Authorized"
         )
-        if monitoring != "已授权":
+        if monitoring != "Authorized":
             request_input_monitoring()
         if not trusted:
             AXIsProcessTrustedWithOptions({kAXTrustedCheckOptionPrompt: True})
-            logging.warning("尚未获得辅助功能权限，已弹出系统授权提示")
+            logging.warning("Accessibility permission has not been obtained, and the system authorization prompt has popped up.")
         if not self.cfg.get("first_run_completed", False) or not model_ready(
             resolve_model_path(self.cfg.get("model", DEFAULT_CONFIG["model"]))
         ) or not permissions_ok:
             if not permissions_ok:
-                logging.warning("系统权限不完整，打开设置向导")
+                logging.warning("System permissions are incomplete, open the setup wizard")
             ui_thread(self.open_setup)
 
     def open_setup(self, _sender=None) -> None:
@@ -1588,11 +1588,11 @@ class DictateApp(rumps.App):
         )
         return bool(
             rumps.alert(
-                "下载语音模型",
-                "首次使用需要下载约 1.8GB 的 Qwen3-ASR 模型。\n\n"
-                f"保存位置：{model_path}\n\n继续下载吗？",
-                ok="下载",
-                cancel="取消",
+                "Download speech model",
+                "First time use requires downloading approximately 1.8GB of Qwen3-ASR model.\n\n"
+                f"Save location:{model_path}\n\n Continue downloading?",
+                ok="Download",
+                cancel="Cancel",
             )
         )
 
@@ -1602,7 +1602,7 @@ class DictateApp(rumps.App):
 
     def restart(self) -> None:
         self._unsilence()
-        logging.info("重启 Dictate")
+        logging.info("Restart Dictate")
         os.execv(sys.executable, [sys.executable, *sys.argv])
 
     def load_model(self) -> None:
@@ -1611,26 +1611,26 @@ class DictateApp(rumps.App):
         model = self.cfg.get("model", DEFAULT_CONFIG["model"])
         model_path = resolve_model_path(model)
         started = time.perf_counter()
-        logging.info("加载模型：%s", model_path)
+        logging.info("Load model:%s", model_path)
         if not model_ready(model_path):
-            logging.warning("模型未就绪：%s", model_path)
-            self._set_state("error", "缺少语音模型，请在菜单里打开设置向导")
+            logging.warning("Model not ready:%s", model_path)
+            self._set_state("error", "Missing voice model, please open the setup wizard in the menu")
             return
         try:
             self.model_path_str = str(model_path)
             self.session = Session(str(model_path))
             self.context = load_context()
             elapsed = time.perf_counter() - started
-            logging.info("模型加载完成，耗时 %.2fs", elapsed)
-            self._set_state("idle", f"就绪（模型加载 {elapsed:.1f}s）")
+            logging.info("Model loading completed, time consuming %.2fs", elapsed)
+            self._set_state("idle", f"Ready (model loaded {elapsed:.1f}s）")
         except Exception as exc:
-            logging.exception("模型加载失败")
-            self._set_state("error", f"模型加载失败：{exc}")
+            logging.exception("Model loading failed")
+            self._set_state("error", f"Model loading failed:{exc}")
 
-    # -- 状态 ---------------------------------------------------------------
+    # -- Status ---------------------------------------------------------------
     def _set_state(self, state: str, status: str | None = None) -> None:
         self.state = state
-        # SF Symbols：单色、跟随菜单栏明暗，比 emoji 干净
+        # SF Symbols: Monochrome, follow menu bar light and dark, than emoji clean
         symbols = {
             "loading": ("hourglass", "⏬"),
             "idle": ("mic", "🎙"),
@@ -1648,7 +1648,7 @@ class DictateApp(rumps.App):
         ui_thread(update)
 
     def _set_menubar_icon(self, symbol: str, fallback: str) -> None:
-        """用 SF Symbol 作为菜单栏图标；取不到时退回原来的文字。"""
+        """Use SF Symbol as a menu bar icon; returns to the original text if it cannot be retrieved."""
         try:
             image = NSImage.imageWithSystemSymbolName_accessibilityDescription_(
                 symbol, "Dictate"
@@ -1660,20 +1660,20 @@ class DictateApp(rumps.App):
             image.setTemplate_(True)
             image.setSize_((17.0, 17.0))
             item.setImage_(image)
-            self.title = ""  # 清掉文字，只留图标（此时已有 image，不会回退成名字）
+            self.title = ""  # Clear the text and leave only the icon (there are already image, will not fall back to name)
         except Exception:
-            logging.exception("设置菜单栏图标失败")
+            logging.exception("Failed to set menu bar icon Return to ready after")
             self.title = fallback
 
     def _error(self, message: str) -> None:
         logging.error(message)
         self._set_state("error", message)
         play_sound("Basso")
-        # 2 秒后回到就绪，避免菜单栏一直停在错误态
-        threading.Timer(2.0, lambda: self._set_state("idle", "就绪")).start()
+        # 2 seconds to prevent the menu bar from staying in the error state.
+        threading.Timer(2.0, lambda: self._set_state("idle", "Ready")).start()
 
-    # -- 悬浮字幕 -----------------------------------------------------------
-    def _hud_show(self, status: str = "● 正在听…") -> None:
+    # -- Floating subtitles -----------------------------------------------------------
+    def _hud_show(self, status: str = "● Listening...") -> None:
         self.hud_gen += 1
         if self.hud_hide_timer is not None:
             self.hud_hide_timer.cancel()
@@ -1689,7 +1689,7 @@ class DictateApp(rumps.App):
         self.hud_hide_timer.daemon = True
         self.hud_hide_timer.start()
 
-    # -- 实时字幕 -----------------------------------------------------------
+    # -- Live subtitles -----------------------------------------------------------
     def _on_audio_block(self, block: np.ndarray) -> None:
         q = self.stream_queue
         if q is not None:
@@ -1701,7 +1701,7 @@ class DictateApp(rumps.App):
             self._last_level = now
             rms = float(np.sqrt(np.mean(block**2) + 1e-12))
             level = "▁▂▃▄▅▆▇█"[min(7, int(rms * 120))]
-            ui_thread(lambda bar=level: self.hud.set_status(f"● 正在听 {bar}"))
+            ui_thread(lambda bar=level: self.hud.set_status(f"● Listening {bar}"))
 
     def _start_stream(self) -> None:
         self.stream_failed = False
@@ -1736,9 +1736,9 @@ class DictateApp(rumps.App):
                 endpointing_mode="energy",
             )
         except Exception:
-            logging.exception("实时字幕初始化失败")
+            logging.exception("Live subtitle initialization failed")
             self.stream_failed = True
-            ui_thread(lambda: self.hud.set_status("● 正在听（实时字幕不可用）"))
+            ui_thread(lambda: self.hud.set_status("● Listening (live subtitles not available)"))
             return
         if stop.is_set():
             return
@@ -1754,10 +1754,10 @@ class DictateApp(rumps.App):
                 try:
                     state = st.feed_audio(pending[:chunk_len], state)
                 except Exception:
-                    logging.exception("实时字幕解码失败")
+                    logging.exception("Real-time subtitle decoding failed")
                     self.stream_failed = True
                     ui_thread(
-                        lambda: self.hud.set_status("● 正在听（实时字幕不可用）")
+                        lambda: self.hud.set_status("● Listening (live subtitles not available)")
                     )
                     return
                 pending = pending[chunk_len:]
@@ -1766,9 +1766,9 @@ class DictateApp(rumps.App):
                 )
                 ui_thread(lambda t=text: self.hud.set_text(t))
 
-    # -- 系统静音 -----------------------------------------------------------
+    # -- System mute -----------------------------------------------------------
     def _silence_later(self) -> None:
-        """录音开始时静音输出；等 Tink 播完再静音，免得把提示音切掉。"""
+        """Silent output when recording starts; etc. Tink Mute the sound after playing to avoid cutting off the prompt sound."""
         if not self.cfg.get("mute_audio", True):
             return
         self.silence_gen += 1
@@ -1779,10 +1779,10 @@ class DictateApp(rumps.App):
 
     def _silence_now(self, gen: int) -> None:
         if gen != self.silence_gen:
-            return  # 录音已经结束，别把声音又静音了
+            return  # The recording has ended, please do not mute the sound again.
         self.mute_timer = None
         if self.silencer.mute():
-            logging.info("系统输出已静音")
+            logging.info("System output muted")
 
     def _unsilence(self) -> None:
         self.silence_gen += 1
@@ -1790,9 +1790,9 @@ class DictateApp(rumps.App):
             self.mute_timer.cancel()
             self.mute_timer = None
         if self.silencer.restore():
-            logging.info("系统输出已恢复")
+            logging.info("System output has been restored")
 
-    # -- 热键 ---------------------------------------------------------------
+    # -- Hotkey ---------------------------------------------------------------
     def on_hotkey_press(self) -> None:
         if self.state == "recording":
             return
@@ -1802,31 +1802,31 @@ class DictateApp(rumps.App):
         if self.session is None:
             play_sound("Basso")
             if self.state == "error":
-                self._set_state("error", "模型未就绪，请从菜单打开设置向导")
+                self._set_state("error", "The model is not ready, please open the setup wizard from the menu")
             else:
-                self._set_state("loading", "模型还在加载，请稍等…")
+                self._set_state("loading", "The model is still loading, please wait...")
             return
-        # 热词可能在两次录音之间被编辑过，每次重新读一遍。
+        # Hot words may have been edited between recordings and must be read again each time.
         self.context = load_context()
-        self._hud_show("● 正在听…")
+        self._hud_show("● Listening...")
         self._start_stream()
         try:
             self.recorder.start()
         except MicrophoneUnavailable as exc:
-            logging.warning("无法开始录音：%s", exc)
+            logging.warning("Unable to start recording:%s", exc)
             self._stop_stream()
             ui_thread(self.hud.hide)
             self._error(str(exc))
             return
         except Exception as exc:
-            logging.exception("开始录音失败")
+            logging.exception("Failed to start recording")
             self._stop_stream()
             ui_thread(self.hud.hide)
-            self._error(f"录音失败：{exc}")
+            self._error(f"Recording failed:{exc}")
             return
         play_sound("Tink")
         self._silence_later()
-        self._set_state("recording", "录音中…松开结束")
+        self._set_state("recording", "Recording...Release to end")
         max_sec = float(self.cfg.get("max_record_seconds", 60))
         self.record_timer = threading.Timer(max_sec, self.on_hotkey_release)
         self.record_timer.daemon = True
@@ -1842,21 +1842,21 @@ class DictateApp(rumps.App):
         try:
             pcm = self.recorder.stop()
         except Exception as exc:
-            logging.exception("停止录音失败")
+            logging.exception("Failed to stop recording")
             self._stop_stream()
             ui_thread(self.hud.hide)
-            self._error(f"停止录音失败：{exc}")
+            self._error(f"Failed to stop recording:{exc}")
             return
         self._stop_stream()
         duration = len(pcm) / SR
-        logging.info("录音结束，时长 %.2fs", duration)
+        logging.info("Recording ends, duration %.2fs", duration)
         if duration < 0.3:
             ui_thread(self.hud.hide)
-            self._set_state("idle", "录音太短，已忽略")
+            self._set_state("idle", "The recording is too short and has been ignored.")
             return
         play_sound("Pop")
-        ui_thread(lambda: self.hud.set_status("⏳ 识别中…"))
-        self._set_state("processing", f"识别中（{duration:.1f}s）…")
+        ui_thread(lambda: self.hud.set_status("⏳ Recognizing..."))
+        self._set_state("processing", f"Recognizing ({duration:.1f}s）…")
         threading.Thread(target=self._transcribe, args=(pcm,), daemon=True).start()
 
     def on_cancel(self) -> None:
@@ -1870,12 +1870,12 @@ class DictateApp(rumps.App):
         self._stop_stream()
         ui_thread(self.hud.hide)
         play_sound("Basso")
-        self._set_state("idle", "已取消")
-        logging.info("本次录音已取消")
+        self._set_state("idle", "Canceled")
+        logging.info("This recording has been canceled")
 
     def begin_rebind(self, _sender) -> None:
         self.tap.begin_learning()
-        self._set_state("idle", "请按一下要作为热键的键…")
+        self._set_state("idle", "Please click the key you want to use as a hotkey...")
 
     def on_bind(self, keycode: int) -> None:
         name = key_name(keycode)
@@ -1883,11 +1883,11 @@ class DictateApp(rumps.App):
         self.cfg["hotkey_name"] = name
         save_config(self.cfg)
         self.tap.keycode = int(keycode)
-        logging.info("热键已改为 %s（keycode=%s）", name, keycode)
-        ui_thread(lambda: setattr(self.hotkey_item, "title", f"热键：{name}"))
-        self._set_state("idle", f"热键已改为「{name}」")
+        logging.info("Hotkey changed to %s（keycode=%s）", name, keycode)
+        ui_thread(lambda: setattr(self.hotkey_item, "title", f"Hotkey:{name}"))
+        self._set_state("idle", f"The hotkey has been changed to ”{name}」")
 
-    # -- 识别与上屏 ---------------------------------------------------------
+    # -- Recognition and screen display ---------------------------------------------------------
     def _transcribe(self, pcm: np.ndarray) -> None:
         started = time.perf_counter()
         with self.transcribe_lock:
@@ -1904,41 +1904,41 @@ class DictateApp(rumps.App):
                     )
                 )
             except Exception as exc:
-                logging.exception("识别失败")
-                message = f"识别失败：{exc}"
+                logging.exception("Recognition failed")
+                message = f"Recognition failed:{exc}"
                 ui_thread(self.hud.hide)
                 ui_thread(lambda: self._error(message))
                 return
         elapsed = time.perf_counter() - started
         gen = self.hud_gen
         if not text:
-            logging.info("识别结果为空，耗时 %.2fs", elapsed)
-            ui_thread(lambda: self.hud.set_status("没有识别到内容"))
+            logging.info("The recognition result is empty and time-consuming %.2fs", elapsed)
+            ui_thread(lambda: self.hud.set_status("No content recognized"))
             self._hud_hide_later(0.8, gen)
-            self._set_state("idle", "没有识别到内容")
+            self._set_state("idle", "No content recognized")
             return
         if self.cfg.get("log_transcriptions", False):
-            logging.info("识别完成 %.2fs：%s", elapsed, text)
+            logging.info("Recognition completed %.2fs：%s", elapsed, text)
         else:
-            logging.info("识别完成 %.2fs，%d 字", elapsed, len(text))
+            logging.info("Recognition completed %.2fs，%d words", elapsed, len(text))
 
         ui_thread(lambda: self.hud.set_text(text))
-        ui_thread(lambda: self.hud.set_status("✓ 已输入"))
+        ui_thread(lambda: self.hud.set_status("✓ entered"))
         ok = paste_text(
             text,
             restore=bool(self.cfg.get("restore_clipboard", True)),
             auto_enter=bool(self.cfg.get("auto_enter", False)),
         )
         if ok:
-            self._set_state("idle", f"已输入：{text[:30]}")
+            self._set_state("idle", f"Entered:{text[:30]}")
         else:
             ui_thread(
-                lambda: self.hud.set_status("已输入（若没出现，按 Cmd+V）")
+                lambda: self.hud.set_status("has been entered (if it does not appear, press Cmd+V）")
             )
-            self._set_state("idle", "已输入；若没出现请按 Cmd+V（辅助功能未授权）")
+            self._set_state("idle", "has been entered; if it does not appear, please press Cmd+V(Accessibility function not authorized)")
         self._hud_hide_later(1.0, gen)
 
-    # -- 菜单回调 -----------------------------------------------------------
+    # -- Menu callback -----------------------------------------------------------
     def toggle_auto_enter(self, sender) -> None:
         self.cfg["auto_enter"] = not bool(self.cfg.get("auto_enter"))
         sender.state = 1 if self.cfg["auto_enter"] else 0
@@ -1962,10 +1962,10 @@ class DictateApp(rumps.App):
 
         def show():
             self.hud.show(
-                "● 正在听 ▃▅▂",
-                "这是一个悬浮字幕测试：Claude Code 帮我把这个接口改成流式输出，"
-                "然后跑一下测试看看有没有报错。如果文字继续变多，这个悬浮窗会自动"
-                "向上长高，最多显示六行，再长就只保留最新的内容。",
+                "● Listening ▃▅▂",
+                "This is a floating subtitle test:Claude Code Help me change this interface to streaming output,"
+                "Then run the test to see if there are any errors. If the text continues to increase, this floating window will automatically"
+                "Grows upwards and displays up to six lines. Any longer and only the latest content will be retained.",
             )
 
         ui_thread(show)
@@ -1976,23 +1976,23 @@ class DictateApp(rumps.App):
         monitoring = input_monitoring_status()
         mic = microphone_status()
         detail = (
-            f"麦克风：{mic}\n"
-            f"辅助功能：{'已授权' if trusted else '未授权'}\n"
-            f"输入监控：{monitoring}\n\n"
+            f"Microphone:{mic}\n"
+            f"Auxiliary functions:{'Authorized' if trusted else 'Not authorized'}\n"
+            f"Input monitoring:{monitoring}\n\n"
         )
-        if not trusted or monitoring != "已授权" or mic not in ("已授权", "未知"):
+        if not trusted or monitoring != "Authorized" or mic not in ("Authorized", "Unknown"):
             detail += (
-                "请到 系统设置 → 隐私与安全性，分别在「麦克风」「辅助功能」和"
-                "「输入监控」里勾选 Dictate（从源码运行时可能是 Python），"
-                "然后重启本程序。\n\n"
-                "注意这是三个不同的列表，三个都要打开。"
+                "Please go to System Settings → Privacy and security, respectively, in ”Microphone”, ”Accessibility” and"
+                "Check ”Input Monitoring” Dictate(when running from source it may be Python），"
+                "Then restart the program.\n\n"
+                "Note that these are three different lists, and all three must be opened."
             )
-        rumps.alert("Dictate 权限", detail)
+        rumps.alert("Dictate Permissions", detail)
 
     def reconnect_microphone(self, _sender) -> None:
-        """重新初始化音频系统并枚举输入设备；用于唤醒或热插拔后的异常。"""
+        """Reinitialize the audio system and enumerate input devices; used for exceptions after wake-up or hot-plugging."""
         if self.state == "recording":
-            rumps.alert("正在录音", "请先松开听写键，再重新连接麦克风。")
+            rumps.alert("Recording", "Please release the dictation key before reconnecting the microphone.")
             return
 
         def run():
@@ -2010,16 +2010,16 @@ class DictateApp(rumps.App):
                     devices, default_input, self.cfg.get("device")
                 )
             except Exception as exc:
-                logging.exception("重新连接麦克风失败")
-                message = f"重新连接麦克风失败：{exc}"
+                logging.exception("Failed to reconnect microphone")
+                message = f"Failed to reconnect microphone:{exc}"
                 ui_thread(lambda: self._set_state("error", message))
                 return
             if index is None:
                 ui_thread(lambda: self._error(NO_MIC_MESSAGE))
                 return
-            name = info.get("name", f"设备 {index}")
-            logging.info("重新连接麦克风成功：%s（设备 %d）", name, index)
-            ui_thread(lambda: self._set_state("idle", f"已连接麦克风：{name}"))
+            name = info.get("name", f"Equipment {index}")
+            logging.info("Microphone reconnected successfully:%s(Device %d）", name, index)
+            ui_thread(lambda: self._set_state("idle", f"Microphone connected:{name}"))
 
         threading.Thread(target=run, daemon=True).start()
 
@@ -2028,18 +2028,18 @@ class DictateApp(rumps.App):
             HOTWORDS_FILE.write_text(DEFAULT_HOTWORDS, encoding="utf-8")
         subprocess.Popen(["open", "-t", str(HOTWORDS_FILE)])
         rumps.alert(
-            "编辑热词",
-            "修改保存后，下一次录音会自动生效，不需要重启。",
+            "Edit hot words",
+            "After the modification is saved, the next recording will automatically take effect without restarting.",
         )
 
     def about(self, _sender) -> None:
         rumps.alert(
             f"Dictate {VERSION}",
-            "按住听写键说话，松开自动粘贴。可在菜单栏重新绑定热键。\n\n"
-            "识别完全离线：Qwen3-ASR + MLX，录音不会离开这台 Mac。\n\n"
-            f"配置：{CONFIG_FILE}\n"
-            f"日志：{LOG_FILE}\n"
-            f"模型：{resolve_model_path(self.cfg.get('model', DEFAULT_CONFIG['model']))}",
+            "Press and hold the dictation key to speak, release to auto-paste. Hotkeys can be re-bound in the menu bar.\n\n"
+            "Recognition is completely offline:Qwen3-ASR + MLX, the recording will not leave this station Mac。\n\n"
+            f"Configuration:{CONFIG_FILE}\n"
+            f"Log:{LOG_FILE}\n"
+            f"Model:{resolve_model_path(self.cfg.get('model', DEFAULT_CONFIG['model']))}",
         )
 
     def open_log(self, _sender) -> None:
@@ -2051,12 +2051,12 @@ class DictateApp(rumps.App):
 
 
 # ---------------------------------------------------------------------------
-# 入口
+# Entrance
 # ---------------------------------------------------------------------------
 
 def main() -> None:
     if os_import_error is not None:
-        sys.exit(f"缺少 macOS 依赖：{os_import_error}")
+        sys.exit(f"missing macOS Dependency:{os_import_error}")
 
     ensure_app_dirs()
     setup_logging()
@@ -2064,16 +2064,16 @@ def main() -> None:
     cfg = load_config()
 
     logging.info(
-        "启动 Dictate %s（配置 %s，日志 %s）",
+        "Start Dictate %s(Configuration %s, log %s）",
         VERSION,
         CONFIG_FILE,
         LOG_FILE,
     )
-    logging.info("热键 %s", key_name(int(cfg["hotkey_keycode"])))
+    logging.info("Hotkey %s", key_name(int(cfg["hotkey_keycode"])))
     app = DictateApp(cfg)
     app.start()
-    # 启动壳 exec 的是 Python.app，默认会被当成普通 GUI 程序，
-    # 导致 Dock 里出现 Python 图标和菜单栏里的 "Python" 名字。
+    # Start shell exec is Python.app, will be treated as normal by default GUI Program,
+    # resulting in Dock appears in Python icons and menu bar "Python" name.
     NSApplication.sharedApplication().setActivationPolicy_(
         NSApplicationActivationPolicyAccessory
     )

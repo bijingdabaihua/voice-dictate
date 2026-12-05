@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# 构建自包含的 Dictate.app / Dictate-<version>.dmg。
+# Building a self-contained Dictate.app / Dictate-<version>.dmg。
 #
-# 依赖：
+# Dependency:
 #   - Xcode Command Line Tools（clang）
-#   - 网络（首次下载可移植 Python 和 wheel）
+#   - Network (first download portable Python and wheel）
 #
-# 可选环境变量：
-#   PY_VERSION=3.12.16      可移植 Python 版本
+# Optional environment variables:
+#   PY_VERSION=3.12.16      Portable Python version
 #   PBS_TAG=20261026        python-build-standalone release tag
-#   PIP_INDEX_URL=...       pip 镜像（国内建议清华源）
-#   CODESIGN_IDENTITY=...   签名身份；不设置则 ad-hoc 签名
-#   SKIP_DMG=1              只构建 .app
+#   PIP_INDEX_URL=...       pip Mirror (domestic recommendation: Tsinghua source)
+#   CODESIGN_IDENTITY=...   Signing identity; if not set ad-hoc Signature
+#   SKIP_DMG=1              Build only .app
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -26,9 +26,9 @@ mkdir -p "$BUILD" "$DIST"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/app" "$APP/Contents/Resources/site-packages"
 
-# 1. 可移植 Python（缓存到 build/）
+# 1. Portable Python(cached to build/）
 if [ ! -x "$BUILD/python/bin/python3" ]; then
-  echo "==> 下载可移植 Python ${PY_VERSION}（${PBS_TAG}）"
+  echo "==> Download portable Python ${PY_VERSION}（${PBS_TAG}）"
   if [ ! -f "$BUILD/python.tar.gz" ] || ! tar -tzf "$BUILD/python.tar.gz" >/dev/null 2>&1; then
     curl -L --fail --retry 5 --retry-delay 3 -C - -o "$BUILD/python.tar.gz" "$PY_URL"
   fi
@@ -37,15 +37,15 @@ if [ ! -x "$BUILD/python/bin/python3" ]; then
   test -x "$BUILD/python/bin/python3"
 fi
 cp -R "$BUILD/python" "$APP/Contents/Resources/python"
-# 解释器放到 Contents/MacOS，NSBundle 才会把进程识别成 Dictate.app，
-# 权限弹窗和系统设置里显示的是 Dictate，而不是 python3。
+# The interpreter is placed in Contents/MacOS，NSBundle will identify the process as Dictate.app，
+# What is shown in the permission pop-up window and system settings is Dictate, instead of python3。
 cp "$APP/Contents/Resources/python/bin/python3" "$APP/Contents/MacOS/DictatePython"
 
-# 2. Python 依赖（直接装进 App，不依赖用户环境；按 requirements 哈希缓存）
+# 2. Python Dependency (directly loaded into App, does not depend on the user environment; press requirements Hash cache)
 REQ_HASH="$(shasum -a 256 "$ROOT/requirements-app.txt" | awk '{print $1}')"
 DEPS_MARKER="$BUILD/.deps-$REQ_HASH"
 if [ ! -f "$DEPS_MARKER" ]; then
-  echo "==> 安装依赖"
+  echo "==> Install dependencies"
   rm -rf "$BUILD/site-packages"
   mkdir -p "$BUILD/site-packages"
   "$APP/Contents/Resources/python/bin/python3" -m ensurepip --upgrade >/dev/null 2>&1 || true
@@ -59,7 +59,7 @@ fi
 rm -rf "$APP/Contents/Resources/site-packages"
 cp -R "$BUILD/site-packages" "$APP/Contents/Resources/site-packages"
 
-# 3. 应用代码
+# 3. Application code
 cp "$ROOT/dictate.py" "$APP/Contents/Resources/app/dictate.py"
 cp "$ROOT/LICENSE" "$ROOT/THIRD_PARTY_NOTICES.md" "$APP/Contents/Resources/"
 cp "$ROOT/packaging/Info.plist" "$APP/Contents/Info.plist"
@@ -68,29 +68,29 @@ if [ -f "$ROOT/assets/AppIcon.icns" ]; then
   cp "$ROOT/assets/AppIcon.icns" "$APP/Contents/Resources/AppIcon.icns"
 fi
 
-# 4. 启动壳
+# 4. Start shell
 clang -mmacosx-version-min=15.0 -O2 -o "$APP/Contents/MacOS/Dictate" "$ROOT/packaging/launcher.c"
 
-# 5. 清掉构建过程产生的缓存，避免把用户目录信息打进包
+# 5. Clear the cache generated during the build process to avoid packaging user directory information
 find "$APP/Contents/Resources/site-packages" -name '__pycache__' -type d -prune -exec rm -rf {} + 2>/dev/null || true
 find "$APP/Contents/Resources/site-packages" -name '*.pyc' -delete 2>/dev/null || true
 find "$APP/Contents/Resources/python" -name '__pycache__' -type d -prune -exec rm -rf {} + 2>/dev/null || true
 find "$APP/Contents/Resources/python" -name '*.pyc' -delete 2>/dev/null || true
 xattr -cr "$APP" >/dev/null 2>&1 || true
 
-# 6. 签名（有 Developer ID 就用，否则 ad-hoc）
+# 6. Signature (yes Developer ID just use it, otherwise ad-hoc）
 if [ -n "${CODESIGN_IDENTITY:-}" ]; then
-  echo "==> 签名：$CODESIGN_IDENTITY"
+  echo "==> Signature:$CODESIGN_IDENTITY"
   codesign --force --deep --options runtime --sign "$CODESIGN_IDENTITY" "$APP"
 else
-  echo "==> ad-hoc 签名（未公证；用户首次打开需右键 → 打开）"
+  echo "==> ad-hoc Signature (not notarized; users need to right-click to open it for the first time → open)"
   codesign --force --deep --sign - "$APP"
 fi
 
 echo "built: $APP"
 du -sh "$APP"
 
-# 7. DMG（带 Applications 快捷方式，拖进去即可安装）
+# 7. DMG(with Applications shortcut, drag it in to install)
 if [ "${SKIP_DMG:-0}" != "1" ]; then
   DMG="$DIST/Dictate-${VERSION}.dmg"
   STAGE="$BUILD/dmg"

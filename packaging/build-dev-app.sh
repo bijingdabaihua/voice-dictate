@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# 开发用：构建一个依赖仓库 .venv 的 Dictate.app。
-# 发布版请用 build-app.sh（自包含 Python + 依赖）。
+# For development: build a dependency warehouse .venv of Dictate.app。
+# Please use the release version build-app.sh(self-contained Python + dependence).
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
